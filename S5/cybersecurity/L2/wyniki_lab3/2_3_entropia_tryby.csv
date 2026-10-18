@@ -1,0 +1,25 @@
+Tekst jawny,Tryb,H(TJ),H(TT),Różne bloki 16 B / wszystkie,Początek TT (hex)
+'A' (okres 1 B),ECB,0.000,3.956,2/101,f11b9bc3bd0084ae8ca40309f4caca10f11b9bc3bd0084ae
+'A' (okres 1 B),CBC,0.000,7.883,101/101,43bcba760ce7e7eae38be94c249f91b765363635c28fd9ec
+'A' (okres 1 B),CFB (segment = pelny blok),0.000,7.879,100/100,509cf3570e7ca9b5408c279190f29f2d79271a972fcad75b
+'A' (okres 1 B),"CFB-8 (segment 8 bitow, jak w OpenSSL/PHP)",0.000,7.874,100/100,507eb4b9b1b602e948408acfd052a620e338d9602c8d384d
+'A' (okres 1 B),OFB,0.000,7.862,100/100,509cf3570e7ca9b5408c279190f29f2d9d01fbcc95d4de52
+'A' (okres 1 B),CTR,0.000,7.886,100/100,509cf3570e7ca9b5408c279190f29f2d897ba93b7d40ac3e
+'abcd' (okres 4 B),ECB,2.000,4.075,2/101,3a9ee9534ca230a1137fe4b070b7ea8b3a9ee9534ca230a1
+'abcd' (okres 4 B),CBC,2.000,7.872,101/101,c25ff21b042eba9c314c617e496992941d1d82d8fe6485b2
+'abcd' (okres 4 B),CFB (segment = pelny blok),2.000,7.900,100/100,70bfd1722e5f8b9060af05b4b0d1bd08f62f637fc6f1a09d
+'abcd' (okres 4 B),"CFB-8 (segment 8 bitow, jak w OpenSSL/PHP)",2.000,7.878,100/100,70b6a225d5085287bbf8169525f95046993f88364c322a12
+'abcd' (okres 4 B),OFB,2.000,7.890,100/100,70bfd1722e5f8b9060af05b4b0d1bd08bd22d9e9b5f7fc77
+'abcd' (okres 4 B),CTR,2.000,7.872,100/100,70bfd1722e5f8b9060af05b4b0d1bd08a9588b1e5d638e1b
+'0123456789abcdef' (okres 16 B),ECB,4.000,4.070,2/101,c09468c86385b2a078f517a4ea5eb14ec09468c86385b2a0
+'0123456789abcdef' (okres 16 B),CBC,4.000,7.881,101/101,8c33a7f3faa3183c180c08a2e862431f252e4bba16d3c624
+'0123456789abcdef' (okres 16 B),CFB (segment = pelny blok),4.000,7.883,100/100,21ec80257b08dec339f407b2b2d7bb0a236f6f878738ba70
+'0123456789abcdef' (okres 16 B),"CFB-8 (segment 8 bitow, jak w OpenSSL/PHP)",4.000,7.891,100/100,211013ae63537818ff7c2ea4f36525e8cceba008fdba9bb6
+'0123456789abcdef' (okres 16 B),OFB,4.000,7.890,100/100,21ec80257b08dec339f407b2b2d7bb0aec7188bee0a0a924
+'0123456789abcdef' (okres 16 B),CTR,4.000,7.891,100/100,21ec80257b08dec339f407b2b2d7bb0af80bda490834db48
+"'abcde' (okres 5 B, nie dzieli bloku)",ECB,2.322,6.020,6/101,55636d8f37f10bda2e7268f2cce64c6244951e854915b663
+"'abcde' (okres 5 B, nie dzieli bloku)",CBC,2.322,7.888,101/101,8a0c0c2003b4918999fef2f8680c91ca78ab0f8898422b36
+"'abcde' (okres 5 B, nie dzieli bloku)",CFB (segment = pelny blok),2.322,7.876,100/100,70bfd1722a5c8a9765a807b2b2d7bb0dca6d6b81e624e565
+"'abcde' (okres 5 B, nie dzieli bloku)","CFB-8 (segment 8 bitow, jak w OpenSSL/PHP)",2.322,7.895,100/100,70b6a225d158ba26b51db303cbe3e638434caf8bfdb843b5
+"'abcde' (okres 5 B, nie dzieli bloku)",OFB,2.322,7.882,100/100,70bfd1722a5c8a9765a807b2b2d7bb0dbe23dee8b5f7fc77
+"'abcde' (okres 5 B, nie dzieli bloku)",CTR,2.322,7.887,100/100,70bfd1722a5c8a9765a807b2b2d7bb0daa598c1f5d638e1b

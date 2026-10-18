@@ -1,0 +1,5 @@
+Dane,H [bit/bajt],Różne bloki 16 B / wszystkie
+oryginał,1.666,111/4096
+AES-128 ECB,6.118,111/4096
+AES-128 CBC,7.998,4096/4096
+AES-128 CTR,7.997,4096/4096

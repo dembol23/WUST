@@ -1,0 +1,6 @@
+Szyfr,H [bit/znak],Liczba różnych symboli
+Tekst jawny (litery A–Z),3.964,21
+Cezar k=3,3.964,21
+Vigenère (klucz KRYPTON),4.618,26
+AES-128-CBC (bajty),7.824,253
+Losowe bajty (ta sama dł.),7.840,256
