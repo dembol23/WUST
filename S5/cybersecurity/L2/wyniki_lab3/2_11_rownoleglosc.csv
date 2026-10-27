@@ -1,7 +1,0 @@
-Tryb,"(A) szyfrowanie niezależne, ten sam IV",(B) szyfrowanie z właściwym stanem,(C) deszyfrowanie równoległe
-ECB,TAK,TAK (brak stanu),TAK
-CBC,NIE,nie dotyczy – stan zależy od wyniku poprzedniego fragmentu,TAK
-CFB,NIE,nie dotyczy – stan zależy od wyniku poprzedniego fragmentu,TAK
-CFB-8,NIE,nie dotyczy – stan zależy od wyniku poprzedniego fragmentu,TAK
-OFB,NIE,nie dotyczy – stan zależy od wyniku poprzedniego fragmentu,NIE
-CTR,NIE,TAK,TAK
