@@ -22,14 +22,9 @@ Wiktor Dembny, 284317
 | **Cezar** | `k1=5`, `k2=9` | `Cezar(5) -> Cezar(9) == Cezar(14)` | `IoC = 0.0579` (`IoC` tekstu jawnego `0.0579`); brak wzrostu bezpieczeństwa |
 | **ROT13** | `2x ROT13` | `ROT13(ROT13(x)) == x` | parzysta liczba szyfrowań zwraca tekst jawny |
 | **Vigenère** | `k1=UDA` (`L=3`), `k2=XIHHE` (`L=5`) | Równoważny pojedynczemu szyfrowi Vigenère’a o kluczu `RLHBHXCKHYAIBKE` (`L = NWW(3,5) = 15`) | Wydłużenie efektywnego klucza z 3 i 5 do 15 znaków mocniej spłaszcza histogram i wymaga od atakującego znacznie dłuższego szyfrogramu |
-| **Hill 2x2** | `M1=[[17, 2], [18, 13]]`, `M2=[[22, 17], [13, 7]]` | Równoważny pojedynczemu szyfrowi Hilla z macierzą `M2 * M1 mod 26` | Struktura grupy `GL_n(Z_26)` -> brak wzrostu przestrzeni kluczy |
-| **Playfair**| `MONARCHY` + `KRYPTOGRAFIA` | Nie redukuje się do pojedynczego Playfaira; wymaga znajomości obu kluczy | `IoC = 0.0443` (spadek z `0.0483`); brak podwójnych liter (`AA`) w digrafach: TAK |
+| **Hill 2x2** | `M1=[[17, 2], [18, 13]]`, `M2=[[22, 17], [13, 7]]` | Równoważny pojedynczemu szyfrowi Hilla z macierzą `M2 * M1 mod 26` | Brak wzrostu przestrzeni kluczy |
+| **Playfair**| `MONARCHY` + `KRYPTOGRAFIA` | Nie redukuje się do pojedynczego Playfaira; wymaga znajomości obu kluczy | `IoC = 0.0443` (spadek z `0.0483`) |
 | **Przestawieniowy** | `perm1=[3, 0, 4, 1, 2]`, `perm2=[5, 2, 0, 6, 1, 3, 4]` | Podwójna transpozycja: histogram i `IoC` bez zmian, ale znacząco silniejsze rozproszenie digrafów | `IoC = 0.0580` (rozkład pojedynczych liter identyczny z tekstem jawnym) |
-
-**Wnioski:**
-* **Szyfry tworzące grupę względem składania (Cezar, ROT13, podstawieniowy monoalfabetyczny, Hill tego samego wymiaru):** Wielokrotne szyfrowanie jest równoważne pojedynczemu szyfrowaniu jednym kluczem wypadkowym — przestrzeń kluczy oraz trudność kryptoanalizy nie wzrastają (a w przypadku inwolucji ROT13 dwukrotne szyfrowanie odszyfrowuje tekst).
-* **Szyfry polialfabetyczne okresowe (Vigenère):** Złożenie dwóch kluczy o długościach `L1` i `L2` daje szyfr Vigenère’a o okresie równym `NWW(L1, L2)`, co utrudnia łamanie (dłuższy klucz efektywny mocniej spłaszcza rozkład częstości), ale nie zmienia samej klasy algorytmu.
-* **Szyfry digraficzne (Playfair) i przestawieniowe:** Dwukrotne szyfrowanie Playfairem nie redukuje się do pojedynczego klucza i dodatkowo obniża indeks koincydencji (`IoC`). W szyfrach przestawieniowych podwójna transpozycja zachowuje częstości pojedynczych liter, lecz silnie niszczy sąsiedztwo znaków.
 
 ## Zadanie 1.4 – Który z przetestowanych algorytmów może być uznany za najsilniejszy i dlaczego?
 
@@ -42,16 +37,16 @@ Spośród wszystkich przetestowanych algorytmów historycznych za zdecydowanie n
 
 ## Zadanie 2.1 – Entropia tekstów jawnych w różnych językach
 
-W eksperymencie porównano właściwości statystyczne tekstów jawnych dla sześciu języków europejskich (po znormalizowaniu do 26 wielkich liter alfabetu łacińskiego `A–Z`, bez spacji i znaków interpunkcyjnych). Jako punkt odniesienia przyjęto maksymalną możliwą entropię dla alfabetu 26-znakowego przy rozkładzie jednostajnym, wynoszącą `H_max = log2(26) ≈ 4.7004 bit/znak`, oraz losowy indeks koincydencji `IoC_los = 1/26 ≈ 0.0385` (`IoC * 26 = 1.0`).
+W eksperymencie porównano właściwości statystyczne tekstów jawnych dla sześciu języków europejskich (po znormalizowaniu do 26 wielkich liter alfabetu łacińskiego `A–Z`, bez spacji i znaków interpunkcyjnych). Jako punkt odniesienia przyjęto maksymalną możliwą entropię dla alfabetu 26-znakowego przy rozkładzie jednostajnym, wynoszącą `H_max = log2(26) ≈ 4.7004 bit/znak`..
 
-| Język | Długość próbki [znaki] | Entropia `H` [bit/znak] | Indeks koincydencji `IoC` | Znormalizowane `IoC * 26` | Nadmiarowość (`log2(26) - H`) [bit/znak] |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Angielski (en)** | 496 | 4.1059 | 0.0705 | 1.8339 | 0.5945 |
-| **Polski (pl)** | 566 | 4.2392 | 0.0579 | 1.5046 | 0.4612 |
-| **Niemiecki (de)** | 654 | 4.0333 | 0.0789 | 2.0502 | 0.6672 |
-| **Francuski (fr)** | 634 | 3.9376 | 0.0848 | 2.2048 | 0.7629 |
-| **Włoski (it)** | 587 | 3.9322 | 0.0762 | 1.9805 | 0.7682 |
-| **Hiszpański (es)** | 605 | 3.9604 | 0.0782 | 2.0332 | 0.7400 |
+| Język | Długość próbki [znaki] | Entropia `H` [bit/znak] | Indeks koincydencji `IoC` |
+| :--- | :---: | :---: | :---: |
+| **Angielski** | 496 | 4.1059 | 0.0705 |
+| **Polski** | 566 | 4.2392 | 0.0579 |
+| **Niemiecki** | 654 | 4.0333 | 0.0789 |
+| **Francuski** | 634 | 3.9376 | 0.0848 |
+| **Włoski** | 587 | 3.9322 | 0.0762 |
+| **Hiszpański** | 605 | 3.9604 | 0.0782 |
 
 ![Entropia tekstów jawnych](2_1_entropia_jezyki.png)
 *Wykres 2.1: Porównanie entropii tekstów jawnych w różnych językach względem wartości maksymalnej log2(26) = 4.70 bit/znak.*
@@ -60,8 +55,6 @@ W eksperymencie porównano właściwości statystyczne tekstów jawnych dla sze�
 * **Entropia języków naturalnych a rozkład losowy:** Wszystkie badane języki wykazują entropię niższą od teoretycznego maksimum (`4.7004 bit/znak`), mieszczącą się w przedziale od `3.9322 bit/znak` (włoski) do `4.2392 bit/znak` (polski). Wynika to z faktu, że w językach naturalnych poszczególne litery nie występują z równym prawdopodobieństwem.
 * **Specyfika języka polskiego:** Spośród badanych języków polski charakteryzuje się **najwyższą entropią (`4.2392 bit/znak`)** oraz **najniższym indeksem koincydencji (`IoC = 0.0579`)**. Oznacza to najbardziej równomierny (płaski) rozkład częstości liter — najpopularniejsza litera `A` stanowi w polskim tekście `11.0%` wszystkich znaków, a nadmiarowość jest najniższa (`0.4612 bit/znak`).
 * **Języki o wysokiej nadmiarowości (francuski, włoski, niemiecki):** Języki romańskie (francuski `H = 3.9376`, włoski `H = 3.9322`, hiszpański `H = 3.9604`) oraz język niemiecki (`H = 4.0333`) posiadają niższą entropię i wyraźnie wyższy indeks koincydencji (`IoC` od `0.0762` do `0.0848`). Jest to spowodowane silną dominacją pojedynczych samogłosek i spółgłosek (szczególnie litery `E`, która we francuskim stanowi aż `19.6%`, a w niemieckim `18.3%` tekstu).
-* **Znaczenie dla kryptoanalizy:** Odwrotna zależność między entropią (`H`) a indeksem koincydencji (`IoC`) pokazuje, że im większa jest nadmiarowość języka (i wyższe `IoC`), tym wyraźniejszy „odcisk palca” pozostawia on w szyfrogramie i tym łatwiej złamać szyfr metodą analizy częstości przy krótszej próbce tekstu.
-
 
 ## Zadanie 2.2 – Entropia tekstu jawnego i zaszyfrowanego
 
@@ -72,17 +65,17 @@ Ten sam tekst jawny (język polski, 566 znaków, początek: `KRYPTOGRAFIATOSZTUK
 | **Tekst jawny** | – | 4.2392 | 0.0579 | 23 | `KRYPTOGRAFIATOSZTUKAUKR…` |
 | **Cezar** | `k = 3` | 4.2392 | 0.0579 | 23 | `NUBSWRJUDILDWRVCWXNDXNUB…` |
 | **ROT13** | `k = 13` | 4.2392 | 0.0579 | 23 | `XELCGBTENSVNGBFMGHXNHXEL…` |
-| **Vigenère L=1** | `klucz = K` | 4.2392 | 0.0579 | 23 | `UBIZDYQBKPSKDYCJDEUKEUBI…` |
 | **Przestawieniowy L=8** | `perm = [0,4,2,3,7,6,1,5]` | 4.2581 | 0.0575 | 24 | `KATWSMEILDIRLYOACTPOJJCO…` |
 | **Playfair** | `klucz = MONARCHY` | 4.4652 | 0.0483 | 25 | `TDHQPRKNOISBPRTXLZIRZEND…` |
+| **Vigenère L=1** | `klucz = K` | 4.2392 | 0.0579 | 23 | `UBIZDYQBKPSKDYCJDEUKEUBI…` |
 | **Vigenère L=3** | `klucz = OSI` | 4.5053 | 0.0470 | 26 | `YJGDLWUJITAIHGANLCYSCYJG…` |
 | **Vigenère L=5** | `klucz = ZAYZF` | 4.5859 | 0.0432 | 26 | `JRWOYNGPZKHARNXYTSJFTKPX…` |
 | **Vigenère L=8** | `klucz = WNKIEGYK` | 4.5993 | 0.0423 | 26 | `GEIXXUEBWSSIXUQJPHUIYQPI…` |
 | **Vigenère L=12** | `klucz = DCMDLLTIZBXO` | 4.6566 | 0.0389 | 26 | `NTKSEZZZZGFOWQECEFDITLOM…` |
-| **Hill 2×2** | `M = [[20,11],[5,11]]` | 4.6438 | 0.0400 | 26 | `XDVZOPVJDDEOOPLBCDSYQCGL…` |
-| **Hill 3×3** | `M = [[8,4,7],[23,17,17],[8,23,18]]` | 4.6634 | 0.0388 | 26 | `ERTIWDMLXURQWTSAQJMYYERT…` |
-| **Hill 4×4** | `M = [[24,5,16,3],[20,9,20,16],[19,6,4,11],[24,5,17,24]]` | 4.6626 | 0.0387 | 26 | `AHHBXOGWXXKFFSMCOGBYQSSR…` |
-| **ADFGVX** | `kwadrat = B1HAUJKSGWOLMT8NQI5Z3V4E2RYC07X6F9DP`, `perm = [0,2,6,1,5,4,3]` | 2.5412 | 0.1767 | 6 | `DXVXDVDGAXDVDXXVFXDGXVAX…` |
+| **Hill 2×2** | $M=\begin{bmatrix}20 & 11 \\5 & 11\end{bmatrix}$ | 4.6438 | 0.0400 | 26 | `XDVZOPVJDDEOOPLBCDSYQCGL…` |
+| **Hill 3×3** | $M=\begin{bmatrix}8 & 4 & 7 \\23 & 17 & 17 \\8 & 23 & 18\end{bmatrix}$ | 4.6634 | 0.0388 | 26 | `ERTIWDMLXURQWTSAQJMYYERT…` |
+| **Hill 4×4** | $M=\begin{bmatrix}24 & 5 & 16 & 3 \\20 & 9 & 20 & 16 \\19 & 6 & 17 & 24 \\24 & 5 & 17 & 24\end{bmatrix}$ | 4.6626 | 0.0387 | 26 | `AHHBXOGWXXKFFSMCOGBYQSSR…` |
+| **ADFGVX** | $$M =\begin{array}{ccccccc} & A & D & F & G & V & X \\ \hline A & B & 1 & H & A & U & J \\ D & K & S & G & W & O & L \\ F & M & T & 8 & N & Q & I \\ G & 5 & Z & 3 & V & 4 & E \\ V & 2 & R & Y & C & 0 & 7 \\X & X & 6 & F & 9 & D & P\end{array} \\$$,  `perm = [0,2,6,1,5,4,3]` | 2.5412 | 0.1767 | 6 | `DXVXDVDGAXDVDXXVFXDGXVAX…` |
 | **Homofony (symbole 00–99)** | 100 homofonów wg częstości liter | 6.5003 | 0.0099 | 97 | `794308613134507449917672…` |
 | **XOR L=8** | `klucz = YNTTZTHY` | 4.7741 | 0.0386 | 32 | `121c0d040e1b0f0b18081d15…` |
 
@@ -211,67 +204,47 @@ W eksperymencie zbadano funkcję autokorelacji (zliczającą ułamek pokrywając
 
 ---
 
-## Zadanie 2.8 – Jak zmieniają się obserwowane parametry w zadaniach 2.1 – 2.7?
+## Zadanie 2.8 – Jak zmieniają się obserwowane parametry w zadaniach 2.1–2.7?
 
-Wpływ poszczególnych klas algorytmów kryptograficznych na badane parametry statystyczne tekstu kształtuje się następująco:
+| Rodzaj szyfru | Entropia i IoC | Histogram i n-gramy |
+|---|---|---|
+| **Tekst jawny** | Entropia niższa od maksimum, IoC wyższy niż dla rozkładu równomiernego | Charakterystyczne częstości liter oraz popularne bigramy i trigramy danego języka |
+| **Cezar, ROT13, Vigenère L=1** | Entropia i IoC bez zmian | Histogram zachowuje kształt, ale litery zostają przesunięte; częstości n-gramów również pozostają bez zmian |
+| **Szyfr przestawieniowy** | Entropia i IoC zasadniczo bez zmian (pomijając dopełnienie) | Histogram pozostaje taki sam, lecz zmiana kolejności liter zaburza bigramy i trigramy |
+| **Vigenère L>1** | W badanych próbach entropia rosła, a IoC malał wraz z długością hasła | Histogram stawał się bardziej wyrównany, a typowe n-gramy mniej widoczne |
+| **Playfair i Hill** | Wzrost entropii i spadek IoC w porównaniu z tekstem jawnym | Szyfrowanie grup liter zmienia ich rozkład oraz sąsiedztwo |
+| **ADFGVX, homofoniczny, XOR** | Wyniki zależą także od rozmiaru alfabetu wyjściowego | ADFGVX używa tylko 6 symboli, homofoniczny wielu symboli zastępczych, a XOR operuje na bajtach |
 
-1. **Entropia pojedynczych znaków (`H`) oraz Indeks Koincydencji (`IoC`):**
-   * *Teksty jawne w językach naturalnych:* Charakteryzują się entropią niższą od maksymalnej możliwej dla danego alfabetu (występuje nadmiarowość języka) oraz podwyższonym indeksem koincydencji wynikającym z nierównomiernej częstości występowania liter.
-   * *Szyfry podstawieniowe monoalfabetyczne (Cezar, ROT13, Vigenère dla klucza jednoznakowego):* **Nie zmieniają** wartości entropii ani indeksu koincydencji, ponieważ dokonują jedynie wzajemnie jednoznacznej podmiany etykiet poszczególnych znaków przy zachowaniu ich liczebności.
-   * *Szyfry przestawieniowe (permutacyjne):* Również **zachowują** entropię pojedynczych znaków oraz indeks koincydencji tekstu jawnego, gdyż zmieniają wyłącznie pozycje liter w wiadomości, nie ingerując w ich zbiór.
-   * *Szyfry polialfabetyczne (Vigenère) oraz poligraficzne/macierzowe (Playfair, Hill):* Powodują **wzrost entropii** (dąży ona do wartości maksymalnej dla alfabetu o danym rozmiarze) oraz **spadek indeksu koincydencji** (dąży on do wartości charakterystycznej dla ciągu losowego). Efekt ten jest tym silniejszy, im dłuższe jest hasło w szyfrze Vigenère’a lub im większy jest wymiar macierzy w szyfrze Hilla.
-   * *Szyfry zmieniające rozmiar alfabetu (ADFGVX, homofoniczny, XOR):* Wartość entropii oraz indeksu koincydencji dostosowuje się do mocy nowego zbioru symboli wyjściowych (w szyfrze homofonicznym rozkład symboli ulega maksymalnemu wyrównaniu, przez co entropia rośnie, a `IoC` spada do minimum).
+**Autokorelacja:** W eksperymentach z Vigenère’em i XOR z powtarzanym kluczem zaobserwowano regularne maksima dla przesunięć związanych z długością hasła (L, 2L, 3L...). Może to pozwolić na oszacowanie okresu klucza.
 
-2. **Histogramy częstości znaków:**
-   * Każdy język naturalny posiada charakterystyczny, asymetryczny kształt histogramu z wyraźną dominacją kilku najpopularniejszych liter (przede wszystkim samogłosek).
-   * Szyfry przestawieniowe pozostawiają histogram **identyczny** z histogramem tekstu jawnego.
-   * Szyfry monoalfabetyczne zachowują wysokości poszczególnych słupków histogramu, powodując jedynie ich **cykliczne przesunięcie** (Cezar, ROT13) lub **permutację** na osi znaków.
-   * Szyfry polialfabetyczne, macierzowe oraz homofoniczne powodują **spłaszczenie histogramu** (wyrównanie częstości występowania znaków), upodabniając go do rozkładu jednostajnego.
-
-3. **Rozkład i entropia n-gramów:**
-   * Szyfry podstawieniowe monoalfabetyczne zachowują pierwotną strukturę n-gramów — liczba unikalnych par i trójek znaków, ich procentowe udziały oraz entropia pozostają bez zmian (zmieniają się wyłącznie litery tworzące poszczególne zbitki).
-   * Szyfry przestawieniowe, mimo zachowania statystyk pojedynczych liter, rozrywają naturalne sąsiedztwo znaków, co skutkuje wyraźnym wzrostem liczby unikalnych bigramów i trigramów oraz podniesieniem ich entropii.
-   * Szyfry polialfabetyczne, poligraficzne (Hill, Playfair) oraz produktowe (ADFGVX) silnie rozpraszają zbitki literowe, zwiększając różnorodność n-gramów i redukując częstość występowania najpopularniejszych układów.
-
-4. **Funkcja autokorelacji (Zad. 2.7):**
-   * Dla tekstu jawnego oraz szyfrów nieokresowych (np. Hilla, przestawieniowego) wykres autokorelacji pozostaje relatywnie płaski.
-   * Dla szyfrów wykorzystujących cyklicznie powtarzane hasło (Vigenère, XOR) na wykresie autokorelacji pojawiają się regularne, wyraźne maksima lokalne (szpilki) dla przesunięć będących wielokrotnościami długości klucza (`L, 2L, 3L...`).
+**Wniosek:** Proste szyfry zachowują wiele właściwości statystycznych tekstu jawnego, natomiast bardziej złożone przekształcenia utrudniają analizę częstotliwości. Sama wysoka entropia nie jest jednak wystarczającym dowodem bezpieczeństwa szyfru.
 
 ---
 
-## Zadanie 2.9 – W jaki sposób można wykorzystać narzędzia analizy tekstu do określenia algorytmu szyfrowania?
+## Zadanie 2.9 – Jak rozpoznać algorytm szyfrowania na podstawie analizy tekstu?
 
-Identyfikację nieznanego algorytmu szyfrowania na podstawie samego szyfrogramu przeprowadza się wieloetapowo, eliminując kolejne klasy szyfrów za pomocą narzędzi statystycznych:
+Do rozpoznawania algorytmu można wykorzystać alfabet szyfrogramu, histogram, entropię, IoC, n-gramy oraz autokorelację.
 
-1. **Analiza rozmiaru i charakteru alfabetu szyfrogramu:**
-   * **Szyfr ADFGVX:** Szyfrogram składa się wyłącznie z 6 specyficznych liter (`A, D, F, G, V, X`) i ma parzystą długość.
-   * **Szyfr homofoniczny:** Rozbudowany alfabet wyjściowy (np. liczby dwucyfrowe lub zestaw symboli znacznie przekraczający rozmiar alfabetu języka jawnego) przy niemal idealnie płaskim histogramie i bardzo wysokiej entropii symboli.
-   * **Szyfr Playfair:** Alfabet ograniczony do maksymalnie 25 liter (zwykle brak litery `J`), parzysta długość szyfrogramu oraz całkowity brak podwójnych, identycznych liter w obrębie poszczególnych par (digrafów).
-   * **Szyfr XOR:** Szyfrogram przyjmuje postać strumienia bajtów (np. w zapisie szesnastkowym lub binarnym) wykraczającego poza standardowy zakres znaków drukowalnych.
-
-2. **Analiza entropii (`H`) oraz Indeksu Koincydencji (`IoC`) (dla klasycznego alfabetu 26-literowego):**
-   * **Gdy entropia i `IoC` są zbliżone do wartości typowych dla języka naturalnego:** Wskazuje to na szyfr zachowujący częstości pojedynczych liter (przestawieniowy lub podstawieniowy monoalfabetyczny). Rozróżnia się je za pomocą **histogramu** oraz **analizy n-gramów**:
-     * Jeżeli histogram pokrywa się bezpośrednio z rozkładem liter danego języka (te same litery są najczęstsze), ale rozkład bigramów uległ zniszczeniu $\rightarrow$ **szyfr przestawieniowy (permutacyjny)**.
-     * Jeżeli słupki histogramu mają wysokości typowe dla języka naturalnego, lecz są cyklicznie przesunięte lub przetasowane, a rozkład częstości n-gramów jest zachowany $\rightarrow$ **szyfr Cezara / ROT13 / podstawieniowy monoalfabetyczny**.
-   * **Gdy entropia jest bliska wartości maksymalnej, histogram jest płaski, a `IoC` spadło w okolice wartości losowej:** Wskazuje to na szyfr polialfabetyczny lub poligraficzny (macierzowy). Rozróżnia się je za pomocą **autokorelacji**:
-     * Jeżeli wykres autokorelacji wykazuje regularne, okresowe piki co stałą liczbę znaków $\rightarrow$ **szyfr polialfabetyczny (np. Vigenère)**.
-     * Jeżeli wykres autokorelacji jest płaski i nie wykazuje okresowości $\rightarrow$ **szyfr macierzowy Hilla** (lub Vigenère z kluczem o długości porównywalnej z całym tekstem).
+| Obserwacja | Możliwy algorytm | Uzasadnienie |
+|---|---|---|
+| Szyfrogram zawiera tylko **A, D, F, G, V, X** | **ADFGVX** | Algorytm wykorzystuje dokładnie sześć symboli wyjściowych |
+| Alfabet ma do 25 liter, zwykle bez J; brak identycznych liter w obrębie par | **Playfair** | Szyfruje pary liter z użyciem kwadratu 5×5 |
+| Wiele różnych symboli zastępujących litery | **Homofoniczny** | Jedna litera TJ może mieć kilka reprezentacji |
+| Histogram przypomina język naturalny, ale słupki są przesunięte | **Cezar, ROT13, podstawieniowy** | Zachowane są częstości występowania liter |
+| Histogram zachowany, ale n-gramy wyraźnie zmienione | **Przestawieniowy** | Zmienia kolejność liter bez zmiany ich liczności |
+| Entropia wysoka, IoC niski, regularne piki autokorelacji | **Vigenère lub XOR z powtarzanym kluczem** | Powtarzający się klucz powoduje okresowość |
+| Histogram wyrównany, brak wyraźnej okresowości | **Hill lub inny bardziej złożony szyfr** | Statystyki mogą być mocno zmienione, ale nie pozwala to na jednoznaczną identyfikację |
 
 ---
 
-## Zadanie 2.10 – W jaki sposób można wykorzystać narzędzia analizy tekstu do ustalenia hasła używanego do szyfrowania?
+## Zadanie 2.10 – Jak wykorzystać analizę tekstu do ustalenia klucza?
 
-Sposób odzyskiwania klucza zależy od rozpoznanej wcześniej klasy algorytmu szyfrowania:
+Metoda odzyskiwania klucza zależy od rozpoznanego algorytmu szyfrowania.
 
-1. **Szyfr Cezara i podstawieniowe szyfry monoalfabetyczne:**
-   * Wykorzystuje się **histogram częstości znaków** oraz **analizę n-gramów**.
-   * W szyfrze Cezara porównuje się histogram szyfrogramu ze wzorcowym histogramem języka jawnego — wielkość przesunięcia cyklicznego, która nakłada najczęstsze litery szyfrogramu na najczęstsze litery języka, bezpośrednio wyznacza klucz przesunięcia.
-   * W ogólnym szyfrze monoalfabetycznym poszczególne litery klucza odtwarza się poprzez dopasowywanie najczęstszych pojedynczych znaków, a następnie weryfikację utworzonych przez nie najpopularniejszych bigramów i trigramów charakterystycznych dla danego języka.
-
-2. **Szyfry polialfabetyczne okresowe (Vigenère, XOR):**
-   Proces ustalania hasła przebiega dwuetapowo:
-   * **Etap I – Wyznaczenie długości hasła (`L`):** Długość klucza można określić na podstawie np. wykresu autokorelacji: Odczytując odległość pomiędzy kolejnymi regularnymi pikami (lub wyznaczając największy wspólny dzielnik odstępów między najsilniejszymi szpilkami).
-   * **Etap II – Wyznaczenie kolejnych znaków hasła:** Po poznaniu długości klucza `L`, szyfrogram dzieli się na `L` niezależnych podciągów (kolumn), grupując razem co `L`-ty znak wiadomości. Ponieważ wszystkie znaki w obrębie jednej kolumny zostały zaszyfrowane tym samym znakiem hasła, każdą z `L` kolumn poddaje się niezależnej analizie częstości (dokładnie tak jak pojedynczy szyfr Cezara). Złożenie odzyskanych przesunięć z wszystkich `L` kolumn daje pełne hasło szyfrujące.
-
-3. **Szyfry przestawieniowe (kolumnowe):**
-   * Wykorzystuje się **analizę bigramów i trigramów**. Szyfrogram dzieli się na segmenty odpowiadające przypuszczalnej liczbie kolumn `L`, a następnie zestawia kolumny w takiej kolejności, aby pary i trójki liter powstające na stykach sąsiednich kolumn w wierszach tworzyły poprawne i często występujące n-gramy danego języka.
+| Algorytm | Narzędzia analizy | Sposób ustalenia klucza |
+|---|---|---|
+| **Cezar** | Histogram, analiza częstości | Dopasowanie przesunięcia liter do typowego rozkładu danego języka lub sprawdzenie wszystkich 26 możliwości |
+| **Podstawieniowy monoalfabetyczny** | Histogram, bigramy, trigramy | Stopniowe dopasowywanie zaszyfrowanych liter do liter języka na podstawie ich częstości i charakterystycznych połączeń |
+| **Vigenère** | Autokorelacja, analiza częstości | Najpierw oszacowanie długości hasła, potem podział tekstu na grupy szyfrowane tym samym przesunięciem i analiza każdej grupy |
+| **XOR z powtarzanym kluczem** | Autokorelacja, analiza bajtów | Oszacowanie okresu klucza, następnie analiza osobno bajtów odpowiadających każdej pozycji klucza |
+| **Przestawieniowy** | Bigramy i trigramy | Poszukiwanie takiej kolejności kolumn, która odtwarza typowe połączenia liter i sensowny tekst |

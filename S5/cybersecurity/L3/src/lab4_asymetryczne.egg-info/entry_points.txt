@@ -1,0 +1,2 @@
+[console_scripts]
+lab4 = lab4.cli:main

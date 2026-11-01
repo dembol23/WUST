@@ -14,28 +14,6 @@ Wykorzystano trzy rodzaje tekstu jawnego (TJ) po **1200 bajtów**: jednorodny, �
 | Średnio zróżnicowany | `abcd abcd test abcd abcd test…` |
 | Zróżnicowany | `ea ipsum labore tempor irure consequat…` |
 
-### Algorytmy i parametry
-
-- **AES-128, AES-192 i AES-256:** blok 128-bitowy, odpowiednio klucze 128-, 192- i 256-bitowe.
-
-- **DES:** blok 64-bitowy, klucz o długości efektywnej 56 bitów. W bibliotece `cryptography` zastosowano równoważną operację 3DES-EDE z trzema identycznymi podkluczami.
-
-- **Tryby pracy:** ECB, CBC, CFB (segment 128-bitowy dla AES) oraz OFB.
-
-- **IV:** długość równa długości bloku. Wartości IV zapisano lub odtworzono deterministycznie na potrzeby eksperymentów.
-
-### Sposób oceny
-
-Mierzono empiryczną entropię Shannona rozkładu bajtów oraz liczbę różnych pełnych bloków szyfrogramu:
-
-$$
-H=-\sum_x p(x)\log_2 p(x)\quad [\mathrm{bit/bajt}]
-$$
-
-Wyniki porównywano z histogramami częstości bajtów. **Unikalne bloki** oznaczają liczbę różnych wartości bloków wśród wszystkich bloków szyfrogramu, np. `2/76`.
-
-### Odtwarzalność eksperymentów
-
 ```bash
 lab3 --seed 42 --text-length 1200 --periodic-length 1600 \
 
@@ -56,7 +34,7 @@ lab3 --seed 42 --text-length 1200 --periodic-length 1600 \
       <th>H(TJ)</th>
       <th>H(ECB)</th>
       <th>H(CBC)</th>
-      <th>Unikalne bloki ECB</th>
+      <th>Unikalne bloki</th>
     </tr>
   </thead>
   <tbody>
@@ -123,7 +101,7 @@ lab3 --seed 42 --text-length 1200 --periodic-length 1600 \
 
 ### 1.2, 1.6 i 1.8. Długość i wartość klucza
 
-Próby szyfrowano w CBC, zawsze ten sam TJ; **w obrębie algorytmu stały IV**. Wartości kluczy zmieniały się między próbami.
+Próby szyfrowano w CBC, zawsze ten sam TJ. Wartości kluczy zmieniały się między próbami.
 
 | Szyfr | Długość klucza [bit] | Próby | Średnie H(TT) | Odch. stand. |
 | :-- | --: | --: | --: | --: |
@@ -168,39 +146,94 @@ Wszystkie cztery histogramy przedstawiają szyfrowanie **tego samego tekstu i z 
 
 ## 2. Tryby pracy szyfrów blokowych
 
+**ECB – każdy blok niezależnie**
+$$
+C_i = E_K(P_i)
+$$
+
+**CBC – XOR z poprzednim szyfrogramem przed AES**
+$$
+C_i = E_K(P_i \oplus C_{i-1})
+$$
+
+**CFB – AES poprzedniego szyfrogramu, potem XOR z TJ**
+$$
+C_i = P_i \oplus E_K(C_{i-1})
+$$
+
+**OFB – AES generuje strumień, który XOR-ujemy z TJ**
+$$
+O_i = E_K(O_{i-1}) \\
+C_i = P_i \oplus O_i
+$$
+
 ### 2.1–2.4 i 2.7. Okresowość, histogramy i wygląd szyfrogramu
 
 Szyfr AES-128, klucz i IV te same.
 
-| TJ | Tryb | H(TJ) | H(TT) | Różne bloki TT | Dł. TT [B] |
-| :-- | :-- | --: | --: | --: | --: |
-| A | ECB | 0.000 | 4.064 | 2/101 | 1616 |
-| A | CBC | 0.000 | 7.881 | 101/101 | 1616 |
-| A | CFB | 0.000 | 7.873 | 100/100 | 1600 |
-| A | OFB | 0.000 | 7.890 | 100/100 | 1600 |
-| abcd | ECB | 2.000 | 4.069 | 2/101 | 1616 |
-| abcd | CBC | 2.000 | 7.881 | 101/101 | 1616 |
-| abcd | CFB | 2.000 | 7.883 | 100/100 | 1600 |
-| abcd | OFB | 2.000 | 7.904 | 100/100 | 1600 |
-| abcde | ECB | 2.322 | 6.091 | 6/101 | 1616 |
-| abcde | CBC | 2.322 | 7.888 | 101/101 | 1616 |
-| abcde | CFB | 2.322 | 7.844 | 100/100 | 1600 |
-| abcde | OFB | 2.322 | 7.888 | 100/100 | 1600 |
 
-Tekst zróznicowany
+<table>
+  <thead>
+    <tr>
+      <th>TJ</th>
+      <th>Tryb</th>
+      <th>H(TJ)</th>
+      <th>H(TT)</th>
+      <th>Różne bloki TT</th>
+      <th>Dł. TT [B]</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="4"><b>A</b></td>
+      <td>ECB</td>
+      <td rowspan="4">0.000</td>
+      <td>4.064</td>
+      <td>2/101</td>
+      <td>1616</td>
+    </tr>
+    <tr><td>CBC</td><td>7.881</td><td>101/101</td><td>1616</td></tr>
+    <tr><td>CFB</td><td>7.873</td><td>100/100</td><td>1600</td></tr>
+    <tr><td>OFB</td><td>7.890</td><td>100/100</td><td>1600</td></tr>
+    <tr>
+      <td rowspan="4"><b>abcd</b></td>
+      <td>ECB</td>
+      <td rowspan="4">2.000</td>
+      <td>4.069</td>
+      <td>2/101</td>
+      <td>1616</td>
+    </tr>
+    <tr><td>CBC</td><td>7.881</td><td>101/101</td><td>1616</td></tr>
+    <tr><td>CFB</td><td>7.883</td><td>100/100</td><td>1600</td></tr>
+    <tr><td>OFB</td><td>7.904</td><td>100/100</td><td>1600</td></tr>
+    <tr>
+      <td rowspan="4"><b>abcde</b></td>
+      <td>ECB</td>
+      <td rowspan="4">2.322</td>
+      <td>6.091</td>
+      <td>6/101</td>
+      <td>1616</td>
+    </tr>
+    <tr><td>CBC</td><td>7.888</td><td>101/101</td><td>1616</td></tr>
+    <tr><td>CFB</td><td>7.844</td><td>100/100</td><td>1600</td></tr>
+    <tr><td>OFB</td><td>7.888</td><td>100/100</td><td>1600</td></tr>
+    <tr>
+      <td rowspan="4"><b>Zróżnicowany</b></td>
+      <td>ECB</td>
+      <td rowspan="4">3.992</td>
+      <td>7.880</td>
+      <td>101/101</td>
+      <td>1616</td>
+    </tr>
+    <tr><td>CBC</td><td>7.881</td><td>101/101</td><td>1616</td></tr>
+    <tr><td>CFB</td><td>7.864</td><td>100/100</td><td>1600</td></tr>
+    <tr><td>OFB</td><td>7.896</td><td>100/100</td><td>1600</td></tr>
+  </tbody>
+</table>
 
-| Tryb | H(TJ) | H(TT) | Różne bloki TT |
-| :-- | --: | --: | --: |
-| ECB | 3.992 | 7.880 | 101/101 |
-| CBC | 3.992 | 7.881 | 101/101 |
-| CFB | 3.992 | 7.864 | 100/100 |
-| OFB | 3.992 | 7.896 | 100/100 |
 
-**Tekst okresowy `abcdabcd…`:**
 
 ![Histogramy: okresowy TJ oraz ECB/CBC/OFB/CFB](figury/histogramy_2_3_okresowy.png)
-
-**Tekst zróżnicowany:**
 
 ![Histogramy: zróżnicowany TJ oraz ECB/CBC/OFB/CFB](figury/histogramy_2_3_zroznicowany.png)
 
@@ -210,30 +243,9 @@ Tekst zróznicowany
 
 **Obserwacja (2.4):** w ECB dla okresu dzielącego rozmiar bloku wszystkie pełne bloki TJ są identyczne, a więc i bloki TT się powtarzają. W pozostałych trybach ten test nie ujawnił takiego wzorca.
 
-Pierwsze **trzy bloki** kryptogramu dla TJ `abcdabcd...`:
-
-```text
-
-       Blok 1                            Blok 2                            Blok 3
-
-TJ     61626364616263646162636461626364 | 61626364616263646162636461626364 | 61626364616263646162636461626364
-
-ECB    2b427a174baf9496c95e48f7e3c7a71c | 2b427a174baf9496c95e48f7e3c7a71c | 2b427a174baf9496c95e48f7e3c7a71c
-
-CBC    6cb8aec65f6972fd17b40e7434fda2b9 | 1b23a12235beadca18540ea90af4e46c | aab3d1bb2d0d76a037a60a709a6b82a6
-
-CFB    c33c78abf14430aed53d26d3175a0e88 | 57186ced8dacdf2e0267cfbd6c65fea0 | afbc7bb152619039fb418423e2ce403a
-
-OFB    c33c78abf14430aed53d26d3175a0e88 | 2daca37def7c4ad2816086527ee0b4c4 | c7810b529b1bd2cc8b76e1f04e0183c3
-
-```
-
 **Wniosek — pytania 2.4 i 2.7:** W ECB identyczne bloki TJ tworzą identyczne bloki TT (przeciek wzorca); CBC, CFB i OFB nie zachowują tego powtórzenia przy prawidłowym wykorzystaniu IV. ECB nie nadaje się do zwykłego szyfrowania wieloblokowych danych o powtarzalnej strukturze. Wysoka entropia TT w pozostałych trybach nie stanowi dowodu bezpieczeństwa.
 
 ### 2.5, 2.8 i 2.9. Błędy kryptogramu i utrata danych
-
-AES-128, TJ = 192 B (12 bloków). Klucz: `c548012aff681a305eb0f4a626fb4864`; IV: `abe14b0cab572417c99d57005724c74d`. 
-Wykonano sześć modyfikacji TT w każdym trybie. Tabela zawiera pięć reprezentatywnych rodzajów uszkodzeń; dodatkowo kod bada zmianę dwóch bitów w różnych blokach.
 
 <table>
   <thead>
@@ -379,37 +391,7 @@ Wykonano sześć modyfikacji TT w każdym trybie. Tabela zawiera pięć reprezen
 
 ![Mapa propagacji przekłamanego bitu szyfrogramu](figury/bledy_2_8_bajty.png)
 
-**Wniosek — pytania 2.8 i 2.9:** 
-ECB uszkadza wyłącznie odszyfrowanie tego samego bloku; 
-CBC uszkadza cały blok i odwraca odpowiadający bit w następnym. 
-W pełnoblokowym CFB bit zmienia się w bieżącym bloku, a cały następny blok odszyfrowuje się błędnie. 
-OFB zmienia tylko odpowiedni bit. 
-
 ### 2.6. Rozpoznawanie trybu pracy i długości bloku na podstawie kryptogramu
-
-#### Kryptogram a
-
-- **Blok 8 B:** 2 różne bloki spośród 14, powtarzające się naprzemiennie.
-- **Blok 16 B:** 1 różny blok spośród 7, czyli wszystkie bloki są identyczne.
-
-**Interpretacja:** Regularne powtarzanie tego samego 16-bajtowego fragmentu silnie sugeruje zastosowanie trybu **ECB**. Wynik jest zgodny z szyfrowaniem tekstu jawnego zawierającego powtarzające się bloki. Możliwy jest szyfr o bloku 128-bitowym, ale nie można wykluczyć także bloku 64-bitowego, ponieważ powtarzać może się para takich bloków.
-
-#### Kryptogram b
-
-- **Blok 8 B:** 4 różne bloki spośród 20.
-- **Blok 16 B:** 2 różne bloki spośród 10.
-
-**Interpretacja:** Szyfrogram zawiera powtarzający się wzorzec o okresie 32 bajtów. Podobnie jak w przypadku kryptogramu `a`, wskazuje to na możliwość wykorzystania trybu **ECB**, tym razem dla tekstu zawierającego dwa naprzemiennie powtarzane bloki 16-bajtowe. Długość bloku 128 bitów jest możliwa, ale sama okresowość nie pozwala jej jednoznacznie potwierdzić.
-
-#### Kryptogram c
-
-W odróżnieniu od poprzednich przykładów kryptogram `c` nie wykazuje widocznych, regularnych powtórzeń.
-
-Dodatkowo ciąg podany w instrukcji zawiera **223 cyfry szesnastkowe**, czyli nieparzystą liczbę znaków. Ponieważ każdy bajt zapisuje się za pomocą dwóch cyfr hex, zapis jest niekompletny i nie pozwala jednoznacznie odtworzyć całego szyfrogramu.
-
-**Interpretacja:** Brak widocznej okresowości jest zgodny z działaniem trybów CBC, CFB lub OFB, które zwykle maskują powtarzalną strukturę tekstu jawnego. Nie pozwala to jednak wykluczyć ECB, ponieważ przy niepowtarzających się blokach tekstu jawnego również ten tryb może generować niepowtarzający się szyfrogram.
-
-Ze względu na niekompletny zapis oraz brak dodatkowych informacji nie można wiarygodnie określić ani trybu pracy, ani długości bloku.
 
 #### Zestawienie wyników
 
@@ -419,11 +401,9 @@ Ze względu na niekompletny zapis oraz brak dodatkowych informacji nie można wi
 | **b** | Dwa naprzemienne bloki po 16 B | ECB | 128 lub 64 bity |
 | **c** | Brak widocznych powtórzeń; niekompletny zapis | Nieustalony | Nieustalona |
 
-**Wniosek:** Analiza powtarzalności bloków pozwala wskazać ECB jako najbardziej prawdopodobny tryb dla kryptogramów `a` i `b`. Nie umożliwia jednak jednoznacznego określenia długości bloku ani identyfikacji algorytmu. W przypadku kryptogramu `c` nie można wyciągnąć równie konkretnych wniosków ze względu na brak regularnych powtórzeń oraz niekompletny zapis danych.
-
 ### 2.10. Zastosowania ECB i CBC
 
-ECB można rozważać wyłącznie dla pojedynczych, niezależnych bloków, gdy ujawnienie ich powtórzeń jest akceptowalne; nie jest odpowiedni do plików. CBC ukrywa powtarzalne bloki przy świeżym, nieprzewidywalnym IV i właściwym dopełnieniu, ale sam nie zapewnia integralności i wymaga zabezpieczeń przed atakami na padding.
+ECB można rozważać wyłącznie dla pojedynczych, niezależnych bloków, gdy ujawnienie ich powtórzeń jest akceptowalne; nie jest odpowiedni do plików. CBC ukrywa powtarzalne bloki przy świeżym, nieprzewidywalnym IV i właściwym dopełnieniu, ale sam nie zapewnia integralności.
 
 ### 2.11. Równoległość szyfrowania i deszyfrowania
 
@@ -431,5 +411,5 @@ ECB można rozważać wyłącznie dla pojedynczych, niezależnych bloków, gdy u
 | :-- | :-- | :-- | :-- |
 | ECB | TAK | TAK | Bloki niezależne |
 | CBC | NIE | TAK | Każdy blok TT jest znany; do deszyfrowania potrzebny poprzedni blok TT |
-| CFB (pełny blok) | NIE | TAK | Przy deszyfrowaniu wejście AES = poprzedni blok TT |
-| OFB | NIE (generacja strumienia) | NIE (generacja strumienia) | Kolejne stany zależne od poprzednich; XOR można równoleglić po wytworzeniu strumienia |
+| CFB | NIE | TAK | Przy deszyfrowaniu wejście AES = poprzedni blok TT |
+| OFB | NIE | NIE | Kolejne stany zależne od poprzednich; XOR można równoleglić po wytworzeniu strumienia |

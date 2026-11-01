@@ -1,0 +1,7 @@
+cryptography>=43
+numpy>=1.24
+matplotlib>=3.7
+mistune>=3.0
+
+[dev]
+pytest>=8
