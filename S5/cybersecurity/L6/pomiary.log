@@ -1,0 +1,75 @@
+md5     k= 8 seria=1 jeden  proby=     111 czas=0.00015s  OK
+md5     k= 8 seria=1 dwa    proby=      49 czas=0.00009s  OK
+md5     k= 8 seria=2 jeden  proby=     162 czas=0.00054s  OK
+md5     k= 8 seria=2 dwa    proby=      24 czas=0.00004s  OK
+md5     k= 8 seria=3 jeden  proby=     466 czas=0.00091s  OK
+md5     k= 8 seria=3 dwa    proby=      58 czas=0.00010s  OK
+md5     k=12 seria=1 jeden  proby=     135 czas=0.00028s  OK
+md5     k=12 seria=1 dwa    proby=     148 czas=0.00024s  OK
+md5     k=12 seria=2 jeden  proby=      26 czas=0.00003s  OK
+md5     k=12 seria=2 dwa    proby=     156 czas=0.00046s  OK
+md5     k=12 seria=3 jeden  proby=    6436 czas=0.01015s  OK
+md5     k=12 seria=3 dwa    proby=      70 czas=0.00013s  OK
+md5     k=16 seria=1 jeden  proby=   28374 czas=0.04113s  OK
+md5     k=16 seria=1 dwa    proby=     470 czas=0.00100s  OK
+md5     k=16 seria=2 jeden  proby=   67529 czas=0.12465s  OK
+md5     k=16 seria=2 dwa    proby=     432 czas=0.00071s  OK
+md5     k=16 seria=3 jeden  proby=  108827 czas=0.15552s  OK
+md5     k=16 seria=3 dwa    proby=     948 czas=0.00160s  OK
+md5     k=20 seria=1 jeden  proby= 6419149 czas=9.63843s  OK
+md5     k=20 seria=1 dwa    proby=     380 czas=0.00066s  OK
+md5     k=20 seria=2 jeden  proby= 1323833 czas=2.05550s  OK
+md5     k=20 seria=2 dwa    proby=    3686 czas=0.00625s  OK
+md5     k=20 seria=3 jeden  proby=   76815 czas=0.10494s  OK
+md5     k=20 seria=3 dwa    proby=     170 czas=0.00029s  OK
+sha1    k= 8 seria=1 jeden  proby=      10 czas=0.00001s  OK
+sha1    k= 8 seria=1 dwa    proby=      48 czas=0.00007s  OK
+sha1    k= 8 seria=2 jeden  proby=      71 czas=0.00007s  OK
+sha1    k= 8 seria=2 dwa    proby=      39 czas=0.00016s  OK
+sha1    k= 8 seria=3 jeden  proby=      38 czas=0.00004s  OK
+sha1    k= 8 seria=3 dwa    proby=      32 czas=0.00004s  OK
+sha1    k=12 seria=1 jeden  proby=     589 czas=0.00066s  OK
+sha1    k=12 seria=1 dwa    proby=      12 czas=0.00002s  OK
+sha1    k=12 seria=2 jeden  proby=   10677 czas=0.01955s  OK
+sha1    k=12 seria=2 dwa    proby=     199 czas=0.00031s  OK
+sha1    k=12 seria=3 jeden  proby=     696 czas=0.00073s  OK
+sha1    k=12 seria=3 dwa    proby=     169 czas=0.00129s  OK
+sha1    k=16 seria=1 jeden  proby=  115852 czas=0.13463s  OK
+sha1    k=16 seria=1 dwa    proby=     367 czas=0.00064s  OK
+sha1    k=16 seria=2 jeden  proby=   26920 czas=0.03083s  OK
+sha1    k=16 seria=2 dwa    proby=     708 czas=0.00109s  OK
+sha1    k=16 seria=3 jeden  proby=   41740 czas=0.05113s  OK
+sha1    k=16 seria=3 dwa    proby=     457 czas=0.00065s  OK
+sha1    k=20 seria=1 jeden  proby= 1104857 czas=1.34053s  OK
+sha1    k=20 seria=1 dwa    proby=    1594 czas=0.00236s  OK
+sha1    k=20 seria=2 jeden  proby=  246373 czas=0.28516s  OK
+sha1    k=20 seria=2 dwa    proby=    3106 czas=0.00420s  OK
+sha1    k=20 seria=3 jeden  proby= 2673793 czas=3.19006s  OK
+sha1    k=20 seria=3 dwa    proby=    2318 czas=0.00368s  OK
+sha256  k= 8 seria=1 jeden  proby=     105 czas=0.00012s  OK
+sha256  k= 8 seria=1 dwa    proby=      24 czas=0.00003s  OK
+sha256  k= 8 seria=2 jeden  proby=      30 czas=0.00003s  OK
+sha256  k= 8 seria=2 dwa    proby=      15 czas=0.00002s  OK
+sha256  k= 8 seria=3 jeden  proby=      83 czas=0.00009s  OK
+sha256  k= 8 seria=3 dwa    proby=      12 czas=0.00002s  OK
+sha256  k=12 seria=1 jeden  proby=    4550 czas=0.00824s  OK
+sha256  k=12 seria=1 dwa    proby=     101 czas=0.00017s  OK
+sha256  k=12 seria=2 jeden  proby=   13145 czas=0.01490s  OK
+sha256  k=12 seria=2 dwa    proby=     103 czas=0.00014s  OK
+sha256  k=12 seria=3 jeden  proby=    4700 czas=0.00558s  OK
+sha256  k=12 seria=3 dwa    proby=     128 czas=0.00021s  OK
+sha256  k=16 seria=1 jeden  proby=   15362 czas=0.01922s  OK
+sha256  k=16 seria=1 dwa    proby=     766 czas=0.00110s  OK
+sha256  k=16 seria=2 jeden  proby=   51320 czas=0.06727s  OK
+sha256  k=16 seria=2 dwa    proby=     357 czas=0.00055s  OK
+sha256  k=16 seria=3 jeden  proby=   53012 czas=0.06131s  OK
+sha256  k=16 seria=3 dwa    proby=     954 czas=0.00133s  OK
+sha256  k=20 seria=1 jeden  proby= 4843873 czas=5.92551s  OK
+sha256  k=20 seria=1 dwa    proby=    1324 czas=0.00185s  OK
+sha256  k=20 seria=2 jeden  proby= 1090450 czas=1.36139s  OK
+sha256  k=20 seria=2 dwa    proby=    1303 czas=0.00204s  OK
+sha256  k=20 seria=3 jeden  proby=  195172 czas=0.24562s  OK
+sha256  k=20 seria=3 dwa    proby=     966 czas=0.00137s  OK
+
+GOTOWE: /mnt/data/LAB6_NOWE_TEKSTY_A_B/wyniki/raport.md
+Dane: /mnt/data/LAB6_NOWE_TEKSTY_A_B/wyniki/wyniki_surowe.csv

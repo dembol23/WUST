@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LAB6 sprawozdanie</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LAB6 sprawozdanie</h1>
+</header>
+<h1 id="laboratorium-nr-6-sprawozdanie">LABORATORIUM NR 6 —
+SPRAWOZDANIE</h1>
+<h2
+id="jednokierunkowe-funkcje-skrótu-i-algorytmy-wymiany-klucza">Jednokierunkowe
+funkcje skrótu i algorytmy wymiany klucza</h2>
+<p><strong>Przedmiot:</strong> Cyberbezpieczeństwo<br />
+<strong>Autor:</strong> Wiktor Dembny, nr indeksu 284317<br />
+<strong>Pomiary funkcji skrótu:</strong> 11 listopada 2026 r. (seria 30
+powtórzeń)<br />
+<strong>Wymiana klucza DH:</strong> 9 listopada 2026 r. (zachowane
+wyniki z dwóch maszyn wirtualnych)<br />
+<strong>Środowisko pomiarów hashy:</strong> Python 3.13.5, Linux x86_64,
+<code>hashlib</code>.<br />
+<strong>Środowisko DH:</strong> Ubuntu Server i Kali Linux, OpenSSL.</p>
+<h2 id="cel-i-zakres-ćwiczenia">Cel i zakres ćwiczenia</h2>
+<p>Celem zadania było porównanie kosztu wyszukiwania częściowych
+zgodności funkcji skrótu oraz praktyczne zademonstrowanie uzgodnienia
+sekretu Diffiego–Hellmana. Eksperymenty hashujące wykonano w Pythonie
+jako <strong>funkcjonalny odpowiednik eksperymentów wskazanych w
+CrypTool</strong>; interfejs CrypTool nie był używany. Część DH opiera
+się na <strong>wcześniej wykonanym doświadczeniu</strong> na Kali i
+Ubuntu — nie generowano nowych kluczy DH podczas zmiany tekstów A i B. W
+raporcie celowo pominięto instalację systemów i konfigurację
+VirtualBox.</p>
+<hr />
+<h1 id="jednokierunkowe-funkcje-skrótu">1. Jednokierunkowe funkcje
+skrótu</h1>
+<h2 id="metodyka-i-dokumenty-wejściowe">Metodyka i dokumenty
+wejściowe</h2>
+<p>Dokumenty zawierają dokładnie poniższe treści, zapisane w UTF-8,
+<strong>bez końcowego znaku nowej linii</strong>. Nazwy plików:
+<code>dokumenty/A.txt</code> i <code>dokumenty/B.txt</code>.</p>
+<p><strong>Dokument A</strong> (3 bajtów UTF-8):</p>
+<blockquote>
+<p>md5</p>
+</blockquote>
+<p><strong>Dokument B</strong> (495 bajtów UTF-8):</p>
+<blockquote>
+<p>Czy panowie muszą tak napierdalać od bladego świtu?! Że nie podbijam
+karty na zakładzie o siódmej rano, to już w waszym robolskim mniemaniu
+muszę być nierobem?! Już możecie inteligentowi jebać po uszach od
+brzasku! Żeby se czasem kałamarz nie pospał godzinkę dłużej kapkę od
+was, skoro zasnął dopiero nad ranem! I żeby się kompletnie spalił w
+blokach już na starcie! Grunt, że, kurwa, inteligent załatwiony na dzień
+cały! Wrócicie napierdalać jak siądę do pracy!</p>
+</blockquote>
+<p>SHA-256 niezmodyfikowanego dokumentu A:
+<code>3ebff31b62c0637c54d4ffa990d5c100ea359994b35f4b342ff49797542148cd</code>.<br />
+SHA-256 niezmodyfikowanego dokumentu B:
+<code>bf89f91ba36484438141c8bf4c6032032359b099e68858ff6d9e0f7ed8e55fbc</code>.</p>
+<p>Aby tworzyć różne wiadomości bez zmiany cytowanej wypowiedzi, program
+dopisywał do dokumentów <strong>znacznik laboratoryjny z numerem
+wariantu</strong>. Modyfikacje występowały wyłącznie w dopisywanym
+sufiksie. Pierwotna treść pozostawała nienaruszona.</p>
+<p>Zbadano <strong>MD5, SHA-1 i SHA-256</strong> przy wymaganej
+zgodności pierwszych <strong>8, 12, 16 lub 20 bitów</strong> skrótu. W
+każdej konfiguracji wykonano po <strong>30 niezależnych
+powtórzeń</strong> dla dwóch metod:</p>
+<ol type="1">
+<li><strong>Jeden dokument:</strong> modyfikowano tylko A, a B
+pozostawał stałym celem. Szukano prefiksu równego ustalonemu prefiksowi
+hasha B.</li>
+<li><strong>Dwa dokumenty:</strong> modyfikowano A i B i szukano
+dowolnego prefiksu wspólnego dla obu rodzin wariantów.</li>
+</ol>
+<p>Liczba prób oznacza <strong>liczbę rzeczywiście obliczonych
+skrótów</strong>, nie liczbę porównań wszystkich możliwych par. Czas
+mierzono <code>time.perf_counter()</code> i obejmował także narzut
+Pythona oraz słowników przechowujących prefiksy. Podsumowania są
+<strong>medianami z 30 prób</strong> (dla parzystej liczby prób: średnia
+15. i 16. wartości); wszystkie 720 pomiarów zapisano w
+<code>wyniki/wyniki_surowe.csv</code>. Ze względu na pseudolosowy
+charakter wyników funkcji skrótu, liczba prób i czas konkretnych
+eksperymentów mogą się istotnie różnić pomiędzy seriami. Wskazane limity
+prób nie były dowodem gwarantowanego sukcesu, choć w zapisanych
+pomiarach znaleziono wszystkie dopasowania.</p>
+<p><strong>Zastrzeżenie:</strong> wykrywana jest zgodność skróconego,
+k-bitowego prefiksu, a nie pełna kolizja MD5, SHA-1 czy SHA-256.
+Dokumenty mogą być całkowicie różne; podobieństwo treści nie jest
+wymagane. Wszystkie pomiary są nowymi wynikami uzyskanymi dla wskazanych
+wyżej tekstów A i B.</p>
+<h2 id="próba-ataku-na-funkcję-skrótu">1.1. Próba ataku na funkcję
+skrótu</h2>
+<p>Najpierw dla SHA-256 i k = <strong>16 bitów</strong> szukano wersji
+dokumentów, których cztery pierwsze znaki szesnastkowe hasha są
+jednakowe (4 znaki × 4 bity = 16 bitów).</p>
+<p><strong>Jeden modyfikowany dokument — pojedyncza udana
+próba:</strong> program znalazł dopasowanie po <strong>15 362</strong>
+obliczeniach skrótu w <strong>0.008964 s</strong>. Wspólny prefiks:
+<code>a6c6</code>.</p>
+<ul>
+<li>Hash A:
+<code>a6c6fd3cc46ed8519e81dafc425c2d2b7c474bae25da2bfdf22653bee84d55b4</code>.</li>
+<li>Hash B:
+<code>a6c60ab2550a9846c78579275c9d1a366bd7bcd5059c05b55924e95847682783</code>.</li>
+</ul>
+<p><strong>Dwa modyfikowane dokumenty — pojedyncza udana próba:</strong>
+dopasowanie znaleziono po <strong>766</strong> obliczeniach skrótu w
+<strong>0.000537 s</strong>. Wspólny prefiks: <code>23ea</code>.</p>
+<ul>
+<li>Hash A:
+<code>23ea4e737b2463a6ba5ec5d94ae075eca908d66ceb28a4cd7b798e49ef475f6e</code>.</li>
+<li>Hash B:
+<code>23ea618d22d34bccaa9cac4d489efccfd9714286aeb9158ac72428e260667aa4</code>.</li>
+</ul>
+<p>W obu eksperymentach pełne hashe są różne. Konkretne wersje
+dokumentów zapisano w katalogu <code>wyniki/dowody/</code>.</p>
+<p><strong>Wniosek:</strong> program odnalazł częściowe zgodności
+skrótów dwóch różnych wiadomości. Jest to demonstracja wyszukiwania
+prefiksów, <strong>nie złamanie pełnego SHA-256</strong>.</p>
+<h2 id="różne-konfiguracje-ataku">1.2. Różne konfiguracje ataku</h2>
+<p>Zmieniano rodzaj funkcji skrótu, liczbę zgodnych bitów i sposób
+modyfikowania dokumentów. Zestawienie median liczby prób:</p>
+<table class="results">
+<thead>
+<tr>
+<th rowspan="2">
+Algorytm
+</th>
+<th rowspan="2">
+Wspólne bity k
+</th>
+<th colspan="2">
+Mediana liczby prób
+</th>
+<th rowspan="2">
+Stosunek prób
+</th>
+<th colspan="2">
+Mediana czasu [s]
+</th>
+</tr>
+<tr>
+<th>
+Jeden dokument
+</th>
+<th>
+Dwa dokumenty
+</th>
+<th>
+Jeden dokument
+</th>
+<th>
+Dwa dokumenty
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="4">
+<strong>MD5</strong>
+</td>
+<td>
+8
+</td>
+<td>
+153
+</td>
+<td>
+32,5
+</td>
+<td>
+4.7×
+</td>
+<td>
+0.000140
+</td>
+<td>
+0.000048
+</td>
+</tr>
+<tr>
+<td>
+12
+</td>
+<td>
+2 014,5
+</td>
+<td>
+108
+</td>
+<td>
+18.7×
+</td>
+<td>
+0.002063
+</td>
+<td>
+0.000178
+</td>
+</tr>
+<tr>
+<td>
+16
+</td>
+<td>
+53 370
+</td>
+<td>
+451
+</td>
+<td>
+118.3×
+</td>
+<td>
+0.044033
+</td>
+<td>
+0.000542
+</td>
+</tr>
+<tr>
+<td>
+20
+</td>
+<td>
+859 056,5
+</td>
+<td>
+1 470,5
+</td>
+<td>
+584.2×
+</td>
+<td>
+0.718550
+</td>
+<td>
+0.001748
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+<strong>SHA-1</strong>
+</td>
+<td>
+8
+</td>
+<td>
+170,5
+</td>
+<td>
+31,5
+</td>
+<td>
+5.4×
+</td>
+<td>
+0.000104
+</td>
+<td>
+0.000026
+</td>
+</tr>
+<tr>
+<td>
+12
+</td>
+<td>
+2 652,5
+</td>
+<td>
+106,5
+</td>
+<td>
+24.9×
+</td>
+<td>
+0.001523
+</td>
+<td>
+0.000085
+</td>
+</tr>
+<tr>
+<td>
+16
+</td>
+<td>
+68 731
+</td>
+<td>
+440,5
+</td>
+<td>
+156.0×
+</td>
+<td>
+0.040034
+</td>
+<td>
+0.000318
+</td>
+</tr>
+<tr>
+<td>
+20
+</td>
+<td>
+783 530
+</td>
+<td>
+1 786
+</td>
+<td>
+438.7×
+</td>
+<td>
+0.465020
+</td>
+<td>
+0.001355
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+<strong>SHA-256</strong>
+</td>
+<td>
+8
+</td>
+<td>
+178,5
+</td>
+<td>
+31
+</td>
+<td>
+5.8×
+</td>
+<td>
+0.000112
+</td>
+<td>
+0.000028
+</td>
+</tr>
+<tr>
+<td>
+12
+</td>
+<td>
+3 248
+</td>
+<td>
+102
+</td>
+<td>
+31.8×
+</td>
+<td>
+0.001976
+</td>
+<td>
+0.000086
+</td>
+</tr>
+<tr>
+<td>
+16
+</td>
+<td>
+44 728,5
+</td>
+<td>
+461,5
+</td>
+<td>
+96.9×
+</td>
+<td>
+0.026383
+</td>
+<td>
+0.000362
+</td>
+</tr>
+<tr>
+<td>
+20
+</td>
+<td>
+705 143,5
+</td>
+<td>
+1 845
+</td>
+<td>
+382.2×
+</td>
+<td>
+0.413056
+</td>
+<td>
+0.001390
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Stosunek prób jest ilorazem median liczby prób. Przy 30
+powtórzeniach mediana liczby prób może kończyć się na 0,5 — jest wtedy
+średnią z 15. i 16. wyniku, a nie liczbą prób pojedynczego
+uruchomienia.</em></p>
+<p><strong>Interpretacja:</strong> wynik stanowi medianę z 30 prób dla
+każdej konfiguracji, co ogranicza wpływ przypadkowych szybkich lub
+późnych trafień. Dla tej samej wartości k prawdopodobieństwo dopasowania
+prefiksu jest zbliżone dla wszystkich trzech funkcji; różne liczby prób
+wynikają z konkretnych trafień. Również 30 powtórzeń nie stanowi
+porównania odporności na pełne kolizje ani precyzyjnego benchmarku
+szybkości samej funkcji hashującej.</p>
+<h2 id="wpływ-długości-wspólnego-ciągu-bitów">1.3. Wpływ długości
+wspólnego ciągu bitów</h2>
+<p>Przy dopasowaniu do jednego, stałego prefiksu każdy nowy kandydat ma
+prawdopodobieństwo sukcesu około <code>1 / 2^k</code>. Stąd oczekiwana
+liczba obliczeń skrótu jest rzędu <strong>2^k</strong>; dodanie czterech
+bitów zwiększa tę wartość około <strong>16 razy</strong>. Dla dwóch
+modyfikowanych dokumentów można porównywać wiele prefiksów po obu
+stronach, dlatego koszt ma rząd wielkości <strong>2^(k/2)</strong>
+(efekt urodzinowy). Dokładne wyniki nie rosną idealnie monotonicznie z
+powodu losowości trafienia, narzutu programu oraz zmienności czasów
+wykonania.</p>
+<figure>
+<img src="wyniki/figury/01_jeden_dokument_proby.png"
+alt="Mediana liczby prób przy dopasowaniu dokumentu A do stałego B" />
+<figcaption aria-hidden="true">Mediana liczby prób przy dopasowaniu
+dokumentu A do stałego B</figcaption>
+</figure>
+<p><em>Rys. 1. Liczba obliczonych hashy przy modyfikowaniu jednego
+dokumentu; oś Y jest liniowa.</em></p>
+<figure>
+<img src="wyniki/figury/02_dwa_dokumenty_proby.png"
+alt="Mediana liczby prób przy modyfikowaniu A i B" />
+<figcaption aria-hidden="true">Mediana liczby prób przy modyfikowaniu A
+i B</figcaption>
+</figure>
+<p><em>Rys. 2. Liczba obliczonych hashy przy modyfikowaniu obu
+dokumentów.</em></p>
+<h2 id="wpływ-wyboru-funkcji-skrótu-na-czas">1.4. Wpływ wyboru funkcji
+skrótu na czas</h2>
+<p>Przy tym samym k MD5, SHA-1 i SHA-256 mają po <strong>2^k
+potencjalnych prefiksów k-bitowych</strong>. Różnice czasu zależą od
+wydajności algorytmu i biblioteki, liczby prób do trafienia oraz narzutu
+obliczeń w Pythonie. W szczególności nie należy interpretować szybszego
+pojedynczego trafienia jako dowodu większej słabości
+kryptograficznej.</p>
+<p><strong>Wniosek:</strong> wybór funkcji może zmieniać czas realizacji
+eksperymentu, lecz ten test nie pozwala porównać odporności na
+<strong>pełne</strong> kolizje. Wyniki czasu i liczby prób znajdują się
+w jednej tabeli w punkcie 1.2; nie powielano ich na dodatkowym
+wykresie.</p>
+<h2 id="przewaga-modyfikowania-dwóch-dokumentów">1.5. Przewaga
+modyfikowania dwóch dokumentów</h2>
+<p>Dla jednego dokumentu trzeba trafić w konkretny prefiks B. Przy dwóch
+dokumentach wystarczy dowolny wspólny prefiks z dwóch zbiorów, co daje
+wiele potencjalnych dopasowań i pozwala wykorzystać atak urodzinowy.
+Przykładowo dla SHA-256 i k = 16 mediana wyniosła <strong>44
+728,5</strong> prób w wariancie jednego dokumentu oraz
+<strong>461,5</strong> prób dla dwóch dokumentów (w tej serii ok.
+<strong>96.9 raza</strong> mniej). Wynik konkretnej próby nie musi
+pokrywać się z wartościami teoretycznymi, które opisują <strong>średnie
+oczekiwania</strong>, a nie gwarantowane liczby prób.</p>
+<p><em>Te same serie pomiarowe stanowią podstawę punktów 1.2–1.5; nie
+były to odrębne doświadczenia.</em></p>
+<h2 id="czy-funkcjom-skrótu-można-ufać">1.6. Czy funkcjom skrótu można
+ufać?</h2>
+<p>Tak, jeśli stosuje się odpowiedni, współczesny algorytm i właściwy
+sposób weryfikacji. Znalezienie jednakowych 8–20 bitów początku skrótu
+nie oznacza znalezienia pełnej kolizji SHA-256. Sam hash nie
+uwierzytelnia autora danych — do tego służą m.in. podpis cyfrowy lub
+HMAC. Istotne jest także, aby wzorcowy hash pochodził z zaufanego
+źródła.</p>
+<h2 id="znane-problemy-md5-i-funkcji-sha">1.7. Znane problemy MD5 i
+funkcji SHA</h2>
+<p><strong>MD5</strong> i <strong>SHA-1</strong> mają znane, praktyczne
+ataki na pełne kolizje i nie powinny być używane w nowych zastosowaniach
+wymagających odporności na kolizje. <strong>SHA-256</strong> z rodziny
+SHA-2 nie ma znanej praktycznej metody znalezienia pełnej kolizji. W
+niniejszych pomiarach nie wykorzystywano realnych kryptograficznych
+słabości MD5 ani SHA-1 — sprawdzano jedynie zgodność krótkich prefiksów,
+którą można uzyskać także w bezpiecznych funkcjach skrótu.</p>
+<hr />
+<h1 id="wymiana-klucza-kryptograficznego-diffiehellman">2. Wymiana
+klucza kryptograficznego — Diffie–Hellman</h1>
+<h3 id="przebieg-eksperymentu">Przebieg eksperymentu</h3>
+<p>Do praktycznej wymiany sekretu wykorzystano dwie osobne maszyny
+wirtualne: <strong>Ubuntu Server</strong> i <strong>Kali Linux</strong>.
+W OpenSSL wybrano standardową grupę finite-field Diffiego–Hellmana
+<strong><code>ffdhe2048</code></strong>, której publiczne parametry mają
+<strong>2048 bitów</strong>. Parametry grupy przygotowano na Ubuntu i
+przekazano Kali. Następnie każda strona wygenerowała
+<strong>własną</strong> parę kluczy: prywatny i publiczny.</p>
+<figure>
+<img src="zrzuty/01_parametry_dh_ubuntu.png"
+alt="Parametry DH na Ubuntu" />
+<figcaption aria-hidden="true">Parametry DH na Ubuntu</figcaption>
+</figure>
+<p><em>Rys. 3. Wspólne parametry grupy <code>ffdhe2048</code>
+wygenerowane na Ubuntu.</em></p>
+<figure>
+<img src="zrzuty/02_klucze_ubuntu.png" alt="Para kluczy na Ubuntu" />
+<figcaption aria-hidden="true">Para kluczy na Ubuntu</figcaption>
+</figure>
+<p><em>Rys. 4. Generowanie klucza prywatnego i publicznego na Ubuntu
+Server.</em></p>
+<figure>
+<img src="zrzuty/03_klucze_kali.png" alt="Para kluczy na Kali" />
+<figcaption aria-hidden="true">Para kluczy na Kali</figcaption>
+</figure>
+<p><em>Rys. 5. Generowanie analogicznej, ale niezależnej pary kluczy na
+Kali Linux.</em></p>
+<p>Przez <code>scp</code> przesłano <strong>wyłącznie pliki z
+parametrami publicznymi oraz kluczami publicznymi</strong>. Klucze
+prywatne pozostały na odpowiednich maszynach.</p>
+<figure>
+<img src="zrzuty/04_wymiana_publicznych.png"
+alt="Przesyłanie kluczy publicznych" />
+<figcaption aria-hidden="true">Przesyłanie kluczy
+publicznych</figcaption>
+</figure>
+<p><em>Rys. 6. Wymiana publicznych części kluczy między
+klientami.</em></p>
+<p>Na Ubuntu obliczono sekret na podstawie klucza prywatnego Ubuntu i
+publicznego klucza Kali; na Kali — na podstawie klucza prywatnego Kali i
+publicznego klucza Ubuntu. Użyto <code>openssl pkeyutl -derive</code>.
+Uzyskano pliki <code>ubuntu_secret.bin</code> i
+<code>kali_secret.bin</code> o długości <strong>256 bajtów</strong>.</p>
+<figure>
+<img src="zrzuty/05_sekret_ubuntu.png" alt="Sekret na Ubuntu" />
+<figcaption aria-hidden="true">Sekret na Ubuntu</figcaption>
+</figure>
+<p><em>Rys. 7. Sekret wyznaczony na Ubuntu Server; wynik
+<code>wc -c</code> i zapis szesnastkowy <code>xxd</code>.</em></p>
+<figure>
+<img src="zrzuty/06_sekret_kali.png" alt="Sekret na Kali" />
+<figcaption aria-hidden="true">Sekret na Kali</figcaption>
+</figure>
+<p><em>Rys. 8. Sekret wyznaczony na Kali Linux; widoczne również 256
+bajtów oraz jego SHA-256.</em></p>
+<p><strong>Weryfikacja:</strong> wynik bezpośredniego porównania plików
+binarnych poleceniem <code>cmp</code> to
+<strong><code>match</code></strong>. Oznacza to identyczność obu
+sekretów bajt po bajcie.</p>
+<figure>
+<img src="zrzuty/07_porownanie_cmp.png" alt="Porównanie sekretów" />
+<figcaption aria-hidden="true">Porównanie sekretów</figcaption>
+</figure>
+<p><em>Rys. 9. Końcowe porównanie sekretów z Ubuntu i Kali —
+<code>match</code>.</em></p>
+<h2 id="rsa-czy-diffiehellman-co-jest-bezpieczniejsze">2.1. RSA czy
+Diffie–Hellman — co jest bezpieczniejsze?</h2>
+<p>Nie ma uniwersalnej odpowiedzi niezależnej od schematu i
+zastosowania. W RSA można dostarczyć losowy klucz sesyjny, szyfrując go
+kluczem publicznym odbiorcy. W DH strony <strong>uzgadniają</strong>
+wspólny sekret, nie przesyłając go wprost. Poprawnie uwierzytelniona,
+<strong>efemeryczna</strong> wymiana DH może zapewniać <em>forward
+secrecy</em> — późniejsze ujawnienie długoterminowego klucza
+uwierzytelniającego nie powinno ujawnić kluczy dawnych sesji. Statyczny
+transport klucza RSA z zasady takiej własności nie zapewnia. W obu
+przypadkach bezpieczeństwo zależy od prawidłowej implementacji i
+uwierzytelnienia stron.</p>
+<h2 id="jakie-ryzyko-występuje-w-dh">2.2. Jakie ryzyko występuje w
+DH?</h2>
+<p>Najbardziej znanym zagrożeniem jest atak
+<strong>man-in-the-middle</strong>, gdy napastnik podmienia klucze
+publiczne i uzgadnia odrębny sekret z każdą stroną. Sam mechanizm DH
+<strong>nie uwierzytelnia tożsamości</strong> rozmówcy. W rzeczywistych
+systemach powinien być łączony z uwierzytelnieniem, np. podpisami i
+certyfikatami. Znaczenie mają też wiarygodne parametry, walidacja kluczy
+i bezpieczne generowanie liczb losowych.</p>
+<h2 id="inne-sposoby-uzgadniania-lub-przekazywania-klucza">2.3. Inne
+sposoby uzgadniania lub przekazywania klucza</h2>
+<p>Do uzgadniania sekretu można wykorzystać <strong>ECDH/X25519</strong>
+(wymianę opartą na krzywych eliptycznych), protokoły
+<strong>PAKE</strong> przeznaczone do uzgadniania z użyciem wspólnego
+hasła czy nowsze mechanizmy <strong>KEM</strong>, w tym postkwantowe.
+Alternatywą jest także bezpieczne <strong>przekazanie</strong> klucza
+sesyjnego przy użyciu szyfrowania asymetrycznego, np. RSA-OAEP — to
+jednak transport, nie uzgadnianie w sensie DH.</p>
+<h2 id="które-elementy-dh-nie-są-przesyłane">2.4. Które elementy DH nie
+są przesyłane?</h2>
+<p><strong>Klucze prywatne</strong> obu stron oraz wynikowy wspólny
+sekret <strong>nie są przesyłane</strong>. Publiczne parametry DH i
+klucze publiczne mogą być przekazywane drugiej stronie. Każdy klient
+lokalnie oblicza sekret z własnego klucza prywatnego oraz klucza
+publicznego drugiego klienta. Dzięki temu sam kanał wymiany danych
+publicznych nie przenosi sekretu, ale nadal wymaga ochrony przed
+podszyciem się.</p>
+<h2 id="sprawdzenie-zgodności-uzgodnionych-kluczy">2.5. Sprawdzenie
+zgodności uzgodnionych kluczy</h2>
+<p>W eksperymencie każda strona obliczyła wspólny sekret o długości
+<strong>256 bajtów (2048 bitów)</strong>. Na Kali odczytano SHA-256
+pliku z sekretem:</p>
+<p><code>a6d6a9b1c7d050c2236bd602a0da262d0a3823ddd2a35f8e387f5e0c284e958b</code></p>
+<p>Za pomocą SSH pobrano strumień sekretu z Ubuntu i porównano go
+lokalnie z sekretem Kali. Polecenie <code>cmp</code> zakończyło się
+komunikatem <strong><code>match</code></strong> — pliki są
+identyczne.</p>
+<p><strong>Treść uzgodnionego sekretu testowego (hex; osiem wierszy po
+32 bajty):</strong></p>
+<pre class="text"><code>6c19a7ab8f2a513f03960af0928f466c30368971355ca46ef53c6b280289df59
+b421aa64385aa147b28774edbc2060a2a351d7efc6cf5fa1cb078ad10ab15610
+fabbbc08b7d5993a7e794c08e7d7d3b67d307ef28727d320d0087cbf5c4b409d
+17910ab963eae8ec4d2b3275435800201e035f3ae9cb32af4368049eb85d83e6
+dc23c74bb21430ba60741991af8aa11e0641fc0d0963f2de44839468343b38da
+b0cea14aa0984d4ccd34a46d74aa16eb3eb2462d7f9a0d4416a37fcd5fc16de1
+ae1856a5415d2e500119e7ae17c55277f236ff50323634caa394c5d52fb61953
+2f58596d1ec9adf9a922717c577f2c81f03e2f2b00e6cb7a14a9c7a3df8796ea</code></pre>
+<p>Pełną wartość odtworzono z załączonego zrzutu ekranu <code>xxd</code>
+i dodatkowo sprawdzono, że zdekodowany ciąg ma <strong>256
+bajtów</strong>, a jego SHA-256 jest zgodny z wynikiem widocznym na
+Kali. Wartość dotyczy wyłącznie laboratoryjnego sekretu testowego — jej
+ujawnienie w raporcie oznacza, że nie może być wykorzystana do ochrony
+rzeczywistych danych.</p>
+<p><strong>Wniosek:</strong> protokół Diffiego–Hellmana umożliwił dwóm
+niezależnym klientom obliczenie dokładnie tego samego sekretu bez
+przesyłania kluczy prywatnych i samego sekretu w ramach wymiany DH.</p>
+<hr />
+<h2 id="wnioski-końcowe">Wnioski końcowe</h2>
+<p>Na podstawie <strong>720 nowych pomiarów (30 powtórzeń każdej
+konfiguracji)</strong> dla zastąpionych tekstów A i B stwierdzono, że
+koszt uzyskania dłuższego wspólnego prefiksu rośnie bardzo szybko, a
+umożliwienie modyfikowania dwóch dokumentów zmniejsza spodziewaną liczbę
+prób dzięki efektowi urodzinowemu. Pomiar pojedynczego trafienia jest
+zmienny i nie stanowi samodzielnego dowodu statystycznego. Żaden z
+eksperymentów nie oznacza pełnego złamania SHA-256.</p>
+<p>W <strong>wcześniejszym eksperymencie OpenSSL</strong> Ubuntu Server
+i Kali Linux wyznaczyły jednakowy 256-bajtowy sekret DH (co potwierdzono
+<code>cmp</code>). Dowodzi to poprawności wymiany w warunkach
+laboratoryjnych, ale nieuwierzytelnione DH nie chroni samo z siebie
+przed podszyciem się pod uczestnika.</p>
+<p><strong>Załączniki:</strong> dokumenty A/B, 720 surowych pomiarów
+CSV, 3 wykresy, przykłady znalezionych dopasowań, zachowane zrzuty
+eksperymentu DH, skrypt pomiarowy i instrukcja.</p>
+</body>
+</html>
