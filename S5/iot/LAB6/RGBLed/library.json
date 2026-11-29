@@ -1,0 +1,8 @@
+{
+  "name": "RGBLed",
+  "version": "1.0.0",
+  "description": "Controls a common-cathode RGB LED using PWM.",
+  "keywords": ["rgb", "led", "pwm"],
+  "frameworks": "arduino",
+  "platforms": "*"
+}
