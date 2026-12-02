@@ -107,15 +107,7 @@ Po nawiązaniu połączenia zarejestrowano ruch w Wiresharku, filtrując po prot
 
 **Wniosek:** w przeciwieństwie do ruchu HTTP, w ramach połączenia SSH widoczna jest jedynie faza negocjacji kluczy (wymiana Diffiego-Hellmana, komunikat „New Keys”), natomiast cała dalsza komunikacja — w tym wpisywane hasło i wykonywane polecenia — jest oznaczona jako `Encrypted packet` i pozostaje nieczytelna dla podsłuchującego, mimo identycznej pozycji ataku MitM jak w przypadku HTTP. Jest to bezpośrednia demonstracja praktycznej wartości szyfrowania end-to-end w obliczu aktywnego ataku na warstwę sieciową.
 
-# 6. Zakończenie ataku i przywrócenie stanu sieci
-
-Po zakończeniu wszystkich obserwacji zatrzymano proces Ettercap (`Ctrl+C`), co spowodowało automatyczne wysłanie prawidłowych komunikatów ARP do wcześniej zatrutych hostów (`RE-ARPing the victims...`). Następnie na maszynie ofiary ponownie sprawdzono tablicę ARP.
-
-![Rysunek 8. Zatrzymanie ataku w Ettercap (RE-ARPing the victims, Unified sniffing was stopped) oraz zweryfikowana poprawna tablica ARP na Ubuntu po zakończeniu ćwiczenia](sc/8.png)
-
-**Wniosek:** mechanizm ARP poisoning w Ettercap w trybie zdalnego sniffingu (`arp:remote`) przy prawidłowym zakończeniu procesu samoczynnie przywraca poprawne wpisy ARP u obu zaatakowanych stron, co jest istotne z punktu widzenia higieny prowadzenia takich ćwiczeń — pozwala uniknąć pozostawienia sieci w stanie zatrutym po zakończeniu testu.
-
-# 7. Odpowiedzi na pytania
+# 6. Odpowiedzi na pytania
 
 ## I. Jaka jest różnica między aktywnymi i pasywnymi atakami MitM?
 
@@ -131,4 +123,4 @@ DNSSEC dodaje do odpowiedzi DNS podpis kryptograficzny powiązany z łańcuchem 
 
 ## IV. Co to jest tryb monitorowania i jak można go używać do podsłuchiwania komunikacji sieciowej?
 
-Tryb monitorowania (*monitor mode*) to tryb pracy karty sieciowej Wi-Fi, w którym odbiera ona wszystkie ramki obecne w eterze w swoim zasięgu, niezależnie od tego, czy są adresowane do danego urządzenia, oraz bez konieczności skojarzenia z punktem dostępowym. Jest to odpowiednik trybu *promiscuous* dla sieci bezprzewodowych i stosowany jest z narzędziami typu `airmon-ng` oraz analizatorami takimi jak Wireshark do pasywnego przechwytywania ramek 802.11, w tym np. procesu uwierzytelniania klientów z punktem dostępowym.
+Tryb monitorowania (*monitor mode*) to tryb pracy karty sieciowej Wi-Fi, w którym odbiera ona wszystkie ramki obecne w eterze w swoim zasięgu, niezależnie od tego, czy są adresowane do danego urządzenia, oraz bez konieczności skojarzenia z punktem dostępowym.
