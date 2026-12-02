@@ -1,0 +1,100 @@
+Nov 29 17:17:39 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:39 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=0, CN=clientA
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_VER=2.7.0
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PLAT=linux
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_TCPNL=1
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_MTU=1600
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_CIPHERS=DES-CBC
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PROTO=8094
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_LZO_STUB=1
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUB=1
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUBv2=1
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:39 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 VERIFY OK: depth=0, CN=clientB
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_VER=2.7.0
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_PLAT=linux
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_TCPNL=1
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_MTU=1600
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_CIPHERS=DES-CBC
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_PROTO=8094
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_LZO_STUB=1
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_COMP_STUB=1
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_COMP_STUBv2=1
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:45 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=0, CN=clientA
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_VER=2.7.0
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PLAT=linux
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_TCPNL=1
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_MTU=1600
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_CIPHERS=DES-CBC
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PROTO=8094
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_LZO_STUB=1
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUB=1
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUBv2=1
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:45 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 VERIFY OK: depth=0, CN=clientB
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_VER=2.7.0
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_PLAT=linux
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_TCPNL=1
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_MTU=1600
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_CIPHERS=DES-CBC
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_PROTO=8094
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_LZO_STUB=1
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_COMP_STUB=1
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_COMP_STUBv2=1
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:51 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=0, CN=clientA
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_VER=2.7.0
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PLAT=linux
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_TCPNL=1
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_MTU=1600
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_CIPHERS=DES-CBC
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PROTO=8094
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_LZO_STUB=1
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUB=1
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUBv2=1
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:51 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 VERIFY OK: depth=0, CN=clientB
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_VER=2.7.0
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_PLAT=linux
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_TCPNL=1
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_MTU=1600
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_CIPHERS=DES-CBC
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_PROTO=8094
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_LZO_STUB=1
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_COMP_STUB=1
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 peer info: IV_COMP_STUBv2=1
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:57 kali openvpn[83644]: clientB/udp4:172.16.96.5:52324 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 VERIFY OK: depth=0, CN=clientA
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_VER=2.7.0
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PLAT=linux
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_TCPNL=1
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_MTU=1600
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_CIPHERS=DES-CBC
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_PROTO=8094
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_LZO_STUB=1
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUB=1
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 peer info: IV_COMP_STUBv2=1
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.
+Nov 29 17:17:57 kali openvpn[83644]: clientA/udp4:172.16.96.4:33728 WARNING: INSECURE cipher (DES-CBC) with block size less than 128 bit (64 bit).  This allows attacks like SWEET32.  Mitigate by using a --cipher with a larger block size (e.g. AES-256-CBC). Support for these insecure ciphers will be removed in OpenVPN 2.8.

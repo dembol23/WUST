@@ -1,0 +1,2 @@
+Connection to 10.88.88.2 7777 port [tcp/*] succeeded!
+SECONDS=54.688

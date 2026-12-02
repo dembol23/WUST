@@ -1,0 +1,100 @@
+Nov 29 17:07:08 kali openvpn[76100]: net_route_v4_best_gw result: via 172.16.96.1 dev eth0
+Nov 29 17:07:08 kali openvpn[76100]: TUN/TAP device tun0 opened
+Nov 29 17:07:08 kali openvpn[76100]: tun/tap device [tun0] opened
+Nov 29 17:07:08 kali openvpn[76100]: net_iface_mtu_set: mtu 1500 for tun0
+Nov 29 17:07:08 kali openvpn[76100]: net_iface_up: set tun0 up
+Nov 29 17:07:08 kali openvpn[76100]: net_addr_v4_add: 10.88.88.1/24 dev tun0
+Nov 29 17:07:08 kali openvpn[76100]: Could not determine IPv4/IPv6 protocol. Using AF_INET
+Nov 29 17:07:08 kali openvpn[76100]: Socket Buffers: R=[212992->212992] S=[212992->212992]
+Nov 29 17:07:08 kali openvpn[76100]: UDPv4 link local (bound): [AF_INET][undef]:1194
+Nov 29 17:07:08 kali openvpn[76100]: UDPv4 link remote: [AF_UNSPEC]
+Nov 29 17:07:08 kali openvpn[76100]: UID set to nobody
+Nov 29 17:07:08 kali openvpn[76100]: GID set to nogroup
+Nov 29 17:07:08 kali openvpn[76100]: Capabilities retained: CAP_NET_ADMIN
+Nov 29 17:07:08 kali openvpn[76100]: MULTI: multi_init called, r=4096 v=4096
+Nov 29 17:07:08 kali openvpn[76100]: IFCONFIG POOL IPv4: base=10.88.88.2 size=253
+Nov 29 17:07:08 kali openvpn[76100]: MULTI IO: MULTI_IO INIT maxclients=1024 maxevents=1029
+Nov 29 17:07:08 kali openvpn[76100]: Initialization Sequence Completed
+Nov 29 17:11:57 kali systemd[1]: Stopping openvpn-server@server.service - OpenVPN service for server...
+Nov 29 17:11:59 kali openvpn[76100]: Closing tun/tap interface
+Nov 29 17:11:59 kali openvpn[76100]: net_addr_v4_del: 10.88.88.1 dev tun0
+Nov 29 17:11:59 kali openvpn[76100]: SIGTERM[hard,] received, process exiting
+Nov 29 17:11:59 kali systemd[1]: openvpn-server@server.service: Deactivated successfully.
+Nov 29 17:11:59 kali systemd[1]: Stopped openvpn-server@server.service - OpenVPN service for server.
+Nov 29 17:11:59 kali systemd[1]: Starting openvpn-server@server.service - OpenVPN service for server...
+Nov 29 17:11:59 kali sysctl[81202]: net.ipv4.ip_forward = 1
+Nov 29 17:11:59 kali sysctl[81202]: net.ipv4.conf.all.send_redirects = 0
+Nov 29 17:11:59 kali sysctl[81202]: net.ipv4.conf.default.send_redirects = 0
+Nov 29 17:11:59 kali openvpn[81208]: Note: --cipher is not set. OpenVPN versions before 2.5 defaulted to BF-CBC as fallback when cipher negotiation failed in this case. If you need this fallback please add '--data-ciphers-fallback BF-CBC' to your configuration and/or add BF-CBC to --data-ciphers. E.g. --data-ciphers AES-256-GCM:BF-CBC
+Nov 29 17:11:59 kali openvpn[81208]: OpenVPN 2.7.7 aarch64-unknown-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] [DCO]
+Nov 29 17:11:59 kali openvpn[81208]: library versions: OpenSSL 3.6.4 25 Aug 2026, LZO 2.10
+Nov 29 17:11:59 kali openvpn[81208]: DCO version: N/A
+Nov 29 17:11:59 kali systemd[1]: Started openvpn-server@server.service - OpenVPN service for server.
+Nov 29 17:11:59 kali openvpn[81208]: net_route_v4_best_gw query: dst 0.0.0.0
+Nov 29 17:11:59 kali openvpn[81208]: net_route_v4_best_gw result: via 172.16.96.1 dev eth0
+Nov 29 17:11:59 kali openvpn[81208]: TUN/TAP device tun0 opened
+Nov 29 17:11:59 kali openvpn[81208]: tun/tap device [tun0] opened
+Nov 29 17:11:59 kali openvpn[81208]: net_iface_mtu_set: mtu 1500 for tun0
+Nov 29 17:11:59 kali openvpn[81208]: net_iface_up: set tun0 up
+Nov 29 17:11:59 kali openvpn[81208]: net_addr_v4_add: 10.88.88.1/24 dev tun0
+Nov 29 17:11:59 kali openvpn[81208]: Could not determine IPv4/IPv6 protocol. Using AF_INET
+Nov 29 17:11:59 kali openvpn[81208]: Socket Buffers: R=[212992->212992] S=[212992->212992]
+Nov 29 17:11:59 kali openvpn[81208]: UDPv4 link local (bound): [AF_INET][undef]:1194
+Nov 29 17:11:59 kali openvpn[81208]: UDPv4 link remote: [AF_UNSPEC]
+Nov 29 17:11:59 kali openvpn[81208]: UID set to nobody
+Nov 29 17:11:59 kali openvpn[81208]: GID set to nogroup
+Nov 29 17:11:59 kali openvpn[81208]: Capabilities retained: CAP_NET_ADMIN
+Nov 29 17:11:59 kali openvpn[81208]: MULTI: multi_init called, r=4096 v=4096
+Nov 29 17:11:59 kali openvpn[81208]: IFCONFIG POOL IPv4: base=10.88.88.2 size=253
+Nov 29 17:11:59 kali openvpn[81208]: MULTI IO: MULTI_IO INIT maxclients=1024 maxevents=1029
+Nov 29 17:11:59 kali openvpn[81208]: Initialization Sequence Completed
+Nov 29 17:11:59 kali openvpn[81208]: Control Channel: using tls-crypt-v2 key
+Nov 29 17:11:59 kali openvpn[81208]: Control Channel: using tls-crypt-v2 key
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 Control Channel: using tls-crypt-v2 key
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 VERIFY OK: depth=0, CN=clientA
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_VER=2.7.0
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_PLAT=linux
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_TCPNL=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_MTU=1600
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_CIPHERS=AES-256-GCM
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_PROTO=8094
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_LZO_STUB=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_COMP_STUB=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 peer info: IV_COMP_STUBv2=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 TLS: move_session: dest=TM_ACTIVE src=TM_INITIAL reinit_src=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 TLS: tls_multi_process: initial untrusted session promoted to trusted
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.4:43721 [clientA] Peer Connection Initiated with [AF_INET]172.16.96.4:43721
+Nov 29 17:11:59 kali openvpn[81208]: clientA/udp4:172.16.96.4:43721 MULTI_sva: pool returned IPv4=10.88.88.2, IPv6=(Not enabled)
+Nov 29 17:11:59 kali openvpn[81208]: clientA/udp4:172.16.96.4:43721 MULTI: Learn: 10.88.88.2 -> clientA/udp4:172.16.96.4:43721
+Nov 29 17:11:59 kali openvpn[81208]: clientA/udp4:172.16.96.4:43721 MULTI: primary virtual IP for clientA/udp4:172.16.96.4:43721: 10.88.88.2
+Nov 29 17:11:59 kali openvpn[81208]: clientA/udp4:172.16.96.4:43721 SENT CONTROL [clientA]: 'PUSH_REPLY,route-gateway 10.88.88.1,topology subnet,ping 10,ping-restart 120,ifconfig 10.88.88.2 255.255.255.0,peer-id 0,cipher AES-256-GCM,protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch,tun-mtu 1500' (status=1)
+Nov 29 17:11:59 kali openvpn[81208]: Control Channel: using tls-crypt-v2 key
+Nov 29 17:11:59 kali openvpn[81208]: Control Channel: using tls-crypt-v2 key
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 Control Channel: using tls-crypt-v2 key
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 VERIFY OK: depth=1, CN=Cyberbezpieczenstwo Lab9 CA
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 VERIFY OK: depth=0, CN=clientB
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_VER=2.7.0
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_PLAT=linux
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_TCPNL=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_MTU=1600
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_CIPHERS=AES-256-GCM
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_PROTO=8094
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_LZO_STUB=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_COMP_STUB=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 peer info: IV_COMP_STUBv2=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 TLS: move_session: dest=TM_ACTIVE src=TM_INITIAL reinit_src=1
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 TLS: tls_multi_process: initial untrusted session promoted to trusted
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 384 bits ECsecp384r1, signature: ecdsa-with-SHA384, peer temporary key: 768 bits X25519MLKEM768, peer signing digest/type: ecdsa_secp384r1_sha384 ECDSA, key agreement: X25519MLKEM768
+Nov 29 17:11:59 kali openvpn[81208]: udp4:172.16.96.5:49483 [clientB] Peer Connection Initiated with [AF_INET]172.16.96.5:49483
+Nov 29 17:11:59 kali openvpn[81208]: clientB/udp4:172.16.96.5:49483 MULTI_sva: pool returned IPv4=10.88.88.3, IPv6=(Not enabled)
+Nov 29 17:11:59 kali openvpn[81208]: clientB/udp4:172.16.96.5:49483 MULTI: Learn: 10.88.88.3 -> clientB/udp4:172.16.96.5:49483
+Nov 29 17:11:59 kali openvpn[81208]: clientB/udp4:172.16.96.5:49483 MULTI: primary virtual IP for clientB/udp4:172.16.96.5:49483: 10.88.88.3
+Nov 29 17:11:59 kali openvpn[81208]: clientB/udp4:172.16.96.5:49483 SENT CONTROL [clientB]: 'PUSH_REPLY,route-gateway 10.88.88.1,topology subnet,ping 10,ping-restart 120,ifconfig 10.88.88.3 255.255.255.0,peer-id 1,cipher AES-256-GCM,protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch,tun-mtu 1500' (status=1)
+Nov 29 17:12:00 kali openvpn[81208]: clientB/udp4:172.16.96.5:49483 Data Channel: cipher 'AES-256-GCM', peer-id: 0
+Nov 29 17:12:00 kali openvpn[81208]: clientB/udp4:172.16.96.5:49483 Timers: ping 10, ping-restart 240
+Nov 29 17:12:00 kali openvpn[81208]: clientB/udp4:172.16.96.5:49483 Protocol options: explicit-exit-notify 1, protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch
+Nov 29 17:12:00 kali openvpn[81208]: clientA/udp4:172.16.96.4:43721 Data Channel: cipher 'AES-256-GCM', peer-id: 0
+Nov 29 17:12:00 kali openvpn[81208]: clientA/udp4:172.16.96.4:43721 Timers: ping 10, ping-restart 240
+Nov 29 17:12:00 kali openvpn[81208]: clientA/udp4:172.16.96.4:43721 Protocol options: explicit-exit-notify 1, protocol-flags cc-exit tls-ekm dyn-tls-crypt aead-epoch

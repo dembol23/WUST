@@ -1,0 +1,6 @@
+
+Started lab9-20261129-170517-cap1.service - [systemd-run] /usr/bin/dumpcap -i enp0s8 -f "udp port 1194" -s 128 -w /home/stud/Desktop/lab9-results-20261129-170517/1-AES-256-GCM.pcapng.
+Capturing on 'enp0s8'
+dumpcap: The file to which the capture would be saved ("/home/stud/Desktop/lab9-results-20261129-170517/1-AES-256-GCM.pcapng") could not be opened: Permission denied.
+lab9-20261129-170517-cap1.service: Main process exited, code=exited, status=1/FAILURE
+lab9-20261129-170517-cap1.service: Failed with result 'exit-code'.
